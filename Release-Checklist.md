@@ -217,4 +217,4 @@ Release Keptn
 - [ ] release of keptn.sh
 - [ ] send out Slack/Twitter notification
 - [ ] send out Release-Email
-- [ ] Make sure any changes to the release checklist are also saved in the wiki
+- [ ] Make sure any (relevant) changes to the release checklist are also saved in the [wiki](https://github.com/keptn/keptn/wiki/Release-Checklist)
