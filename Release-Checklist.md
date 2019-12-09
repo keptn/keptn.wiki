@@ -213,7 +213,7 @@ Release Keptn
 ---
 ### Final steps
 - [ ] update **Get Started** on keptn.sh with newest release (**only for GA, not for alpha/beta releases**)
-- [ ] update S3 keptn bucket with newest release (**only for GA, not for alpha/beta releases**)
+- [ ] update [get.keptn.sh repo](https://github.com/keptn/get.keptn.sh) (which auto-uploads to get.keptnsh S3 bucket with) newest release (**only for GA, not for alpha/beta releases**)
 - [ ] release of keptn.sh
 - [ ] send out Slack/Twitter notification
 - [ ] send out Release-Email
