@@ -52,6 +52,7 @@
 - [ ] prometheus-service > **prometheus-service:0.3.0.latest**
 - [ ] prometheus-sli-service > **prometheus-sli-service:0.1.0.latest**
 - [ ] servicenow-service > **servicenow-service:0.1.x.latest**
+- [ ] notification-service > **notification-service:0.3.x.latest**
 
   **begin**
 
@@ -151,6 +152,7 @@ Check on GCP Cloud Storage:
 - [ ] prometheus-service > **prometheus-service:0.3.0**
 - [ ] prometheus-sli-service > **prometheus-sli-service:0.1.0**
 - [ ] servicenow-service > **servicenow-service:0.1.x**
+- [ ] notification-service > **notification-service:0.3.x**
 
   **begin**
 
