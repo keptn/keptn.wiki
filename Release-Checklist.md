@@ -54,20 +54,7 @@
 - [ ] servicenow-service > **servicenow-service:0.1.x.latest**
 - [ ] notification-service > **notification-service:0.3.x.latest**
 
-  **begin**
-
-    - [ ] all feature/bugfix/hotfix branches merged into develop
-    - [ ] inactive branches deleted
-    - [ ] _on develop branch:_ use latest go-utils (run: `go get github.com/keptn/go-utils@x.y.z`)
-    - [ ] _on develop branch:_ release notes are up-to-date
-    - [ ] _on develop branch:_ version bump (if necessary; some services use git tags for that)
-    - [ ] _on develop branch:_ releasenotes_develop.md renamed to releasenotes_**Vx.x.x**.md
-    - [ ] _on develop branch:_ `git commit`
-    - [ ] release-x.x.x branch created: `git checkout -b release-x.x.x`
-    - [ ] _on release-x.x.x branch_: deploy/*.yaml updated, i.e., use **x.x.x.latest** tags for service images
-    - [ ] changes pushed to release branch: `git push` > Travis built image > see [DockerHub](https://cloud.docker.com/u/keptn/repository/list)
-
-  **end**
+follow https://github.com/keptn/keptn/wiki/Keptn-Contrib-Release-Checklist Step 1
 
 ---
 ### Step 5 - Release of Keptn
@@ -126,6 +113,7 @@ Check on GCP Cloud Storage:
 - [ ] upgrade script tested
 - [ ] download of **keptn CLI x.x.x** > [ToDo: LINK to CLI](https://console.cloud.google.com/storage/browser/keptn-cli/x.x.x-20191204.1329)
 - [ ] install keptn cli and execute: `keptn version`
+- [ ] For keptn-contrib services: follow https://github.com/keptn/keptn/wiki/Keptn-Contrib-Release-Checklist Step 2
 - [ ] pre-view of **keptn.sh/docs** > [ToDo: LINK](https://deploy-preview-364--keptn.netlify.com/docs/0.6.0/)
 - [ ] GCP - GKE - **Keptn core team**
   - [ ] installation: `keptn install -p=gke --keptn-version=release-x.x.x --use-case=quality-gates`
@@ -154,18 +142,7 @@ Check on GCP Cloud Storage:
 - [ ] servicenow-service > **servicenow-service:0.1.x**
 - [ ] notification-service > **notification-service:0.3.x**
 
-  **begin**
-
-    - [ ] check if all PRs are merged
-    - [ ] _on release-x.x.x branch:_ deploy/*.yaml updated, i.e., reference to **tag**
-    - [ ] PR from release-x.x.x to master
-    - [ ] Travis built image > see [DockerHub](https://cloud.docker.com/u/keptn/repository/list)
-    - [ ] service on GitHub released based on release notes
-    - [ ] master branch tagged
-    - [ ] PR from master to develop
-    - [ ] new (empty) release notes (releasenotes_develop.md) file on develop branch
-
-  **end**
+follow https://github.com/keptn/keptn/wiki/Keptn-Contrib-Release-Checklist Step 3
 
 ---
 ### Step 9 - Official release of Keptn
