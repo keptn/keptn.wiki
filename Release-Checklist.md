@@ -46,13 +46,15 @@
 ---
 ### Step 4 - Release of keptn-contrib services
 
+**Please update version tags of below services accordingly; use semantic versioning as you deem it appropriate**
+
 **foreach:**
-- [ ] dynatrace-service > **dynatrace-service:0.5.0.latest**
-- [ ] dynatrace-sli-service > **dynatrace-sli-service:0.2.0.latest**
-- [ ] prometheus-service > **prometheus-service:0.3.0.latest**
-- [ ] prometheus-sli-service > **prometheus-sli-service:0.1.0.latest**
-- [ ] servicenow-service > **servicenow-service:0.1.x.latest**
-- [ ] notification-service > **notification-service:0.3.x.latest**
+- [ ] dynatrace-service > **dynatrace-service:0.5.0**
+- [ ] dynatrace-sli-service > **dynatrace-sli-service:0.2.0**
+- [ ] prometheus-service > **prometheus-service:0.3.0**
+- [ ] prometheus-sli-service > **prometheus-sli-service:0.1.0**
+- [ ] servicenow-service > **servicenow-service:0.1.x**
+- [ ] notification-service > **notification-service:0.3.x**
 
 follow https://github.com/keptn/keptn/wiki/Keptn-Contrib-Release-Checklist Step 1
 
