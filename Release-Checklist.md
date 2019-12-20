@@ -76,7 +76,6 @@ follow https://github.com/keptn/keptn/wiki/Keptn-Contrib-Release-Checklist Step 
 - [ ] installer/manifests/logging/mongodb-datastore/k8s/mongodb-datastore.yaml updated, i.e., use **x.x.x** tags
 - [ ] installer/manifests/logging/mongodb-datastore/openshift/mongodb-datastore.yaml updated, i.e., use **x.x.x** tags
 - [ ] installer/manifests/logging/mongodb-datastore/mongodb-datastore-distributor.yaml updated, i.e., use **x.x.x** tags
-- [ ] installer/manifests/installer/installer.yaml updated, i.e., reference to **installer:x.x.x**
 - [ ] use latest go-utils (run: `go get github.com/keptn/go-utils@x.y.z`)
 - [ ] release notes are up-to-date
 - [ ] version bump to **x.x.x**
