@@ -5,7 +5,6 @@
   - [ ] _on master branch:_ version bump (if necessary; some services use git tags or release branch naming rules for that)
   - [ ] _on master branch:_ release notes are up-to-date
   - [ ] _on master branch:_ **releasenotes_develop.md** renamed to releasenotes_**Vx.x.x**.md; new **releasenotes_develop.md** created 
-  - [ ] _on master branch:_ `git commit` and `git push`
   - [ ] release-x.x.x branch created: `git checkout -b release-x.x.x`
   - [ ] _on release-x.x.x branch_: deploy/*.yaml updated, i.e., use **x.x.x** tags for service images
   - [ ] changes pushed to release branch: `git push` > Travis built image > see [DockerHub](https://cloud.docker.com/u/keptn/repository/list)
