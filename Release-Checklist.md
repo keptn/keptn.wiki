@@ -121,9 +121,15 @@ Check on GCP Cloud Storage:
     - [ ] quality gates UC completed according to keptn.sh/docs with Dynatrace
     - [ ] quality gates UC completed according to keptn.sh/docs with Prometheus
   - [ ] installation: `keptn install -p=gke --keptn-version=release-x.x.x`
-    - [ ] all tutorials completed according to keptn.sh/docs without monitoring
     - [ ] all tutorials completed according to keptn.sh/docs with Dynatrace
-    - [ ] all tutorials completed according to keptn.sh/docs with Prometheus
+        - [ ] Onboarding a Service
+        - [ ] Deployments with Quality Gates
+        - [ ] Up-scale with Dynatrace
+        - [ ] Self-healing with Feature Flags
+    - [ ] all tutorials completed according to keptn.sh/docs with Prometheus 
+        - [ ] Onboarding a Service
+        - [ ] Deployments with Quality Gates
+        - [ ] Up-scale with Prometheus
   - [ ] bridge entries verified
   - [ ] delete a project used in the use cases: `keptn delete project`
   - [ ] uninstall Keptn from cluster: `keptn uninstall`
