@@ -78,7 +78,6 @@ follow https://github.com/keptn/keptn/wiki/Keptn-Contrib-Release-Checklist Step 
 - [ ] installer/manifests/logging/mongodb-datastore/mongodb-datastore-distributor.yaml updated, i.e., use **x.x.x** tags
 - [ ] use latest go-utils (run: `go get github.com/keptn/go-utils@x.y.z`)
 - [ ] release notes are up-to-date
-- [ ] version bump to **x.x.x**
 - [ ] releasenotes_develop.md renamed to releasenotes_**Vx.x.x**.md
 - [ ] _on develop branch:_ `git commit`
 - [ ] release-x.x.x branch created: `git checkout -b release-x.x.x`
