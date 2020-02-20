@@ -132,11 +132,17 @@ Check on GCP Cloud Storage:
   - [ ] bridge entries verified
   - [ ] delete a project used in the use cases: `keptn delete project`
   - [ ] uninstall Keptn from cluster: `keptn uninstall`
+  - [ ] update https://keptn.sh/docs/x.x.x/installation/setup-keptn/ based on used K8s version
 - [ ] Azure - AKS
+  - [ ] update https://keptn.sh/docs/x.x.x/installation/setup-keptn/ based on used K8s version
 - [ ] AWS - EKS
+  - [ ] update https://keptn.sh/docs/x.x.x/installation/setup-keptn/ based on used K8s version
 - [ ] Pivotal - PKS
+  - [ ] update https://keptn.sh/docs/x.x.x/installation/setup-keptn/ based on used K8s version
 - [ ] OpenShift 3.11
+  - [ ] update https://keptn.sh/docs/x.x.x/installation/setup-keptn/ based on used K8s version
 - [ ] Kubernetes (e.g., Rancher)
+  - [ ] update https://keptn.sh/docs/x.x.x/installation/setup-keptn/ based on used K8s version
 
 ---
 ### Step 8 - Official release of keptn-contrib services
