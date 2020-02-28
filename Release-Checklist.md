@@ -22,7 +22,7 @@
 
 - [ ] make sure all relevant PRs/discussions are resolved and merged
 - [ ] GitHub Release/Tag on master branch
-- [ ] update git submodule for [specification](https://github.com/keptn/keptn/tree/develop/specification) directory in keptn release branch (e.g., `cd specification && git fetch && git checkout a.b.c && cd .. && git add specification && git commit -m "updated spec to a.b.c" && git push`) 
+- [ ] update git submodule for *specification* directory in keptn release branch (e.g., `cd specification && git fetch && git checkout a.b.c && cd .. && git add specification && git commit -m "updated spec to a.b.c" && git push`) 
 - [ ] note spec version in Keptn Release
 
 --- 
@@ -30,18 +30,17 @@
 
 **Result:** go-utils > **go-utils:vx.x.x**
 
-- [ ] all feature/bugfix/hotfix branches merged into develop
+- [ ] all feature/bugfix/hotfix branches merged into master
 - [ ] inactive branches deleted
-- [ ] _on develop branch:_ release notes are up-to-date
-- [ ] _on develop branch:_ version bump
-- [ ] _on develop branch:_ releasenotes_develop.md renamed to releasenotes_**Vx.x.x**.md
-- [ ] _on develop branch:_ `git commit`
+- [ ] _on master branch:_ release notes are up-to-date
+- [ ] _on master branch:_ version bump
+- [ ] _on master branch:_ releasenotes_develop.md renamed to releasenotes_**Vx.x.x**.md
+- [ ] _on master branch:_ `git commit`
 - [ ] release-x.x.x branch created: `git checkout -b release-x.x.x`
 - [ ] PR from release-x.x.x to master
 - [ ] go-utils on GitHub released based on release notes (please mind the prefix **v** for the version name)
 - [ ] master branch tagged
-- [ ] PR from master to develop
-- [ ] new (empty) release notes (releasenotes_develop.md) file on develop branch
+- [ ] new (empty) release notes (releasenotes_develop.md) file on master branch
 
 ---
 ### Step 4 - Release of keptn-contrib services
@@ -53,6 +52,7 @@
 - [ ] dynatrace-sli-service > **dynatrace-sli-service:0.2.0**
 - [ ] prometheus-service > **prometheus-service:0.3.0**
 - [ ] prometheus-sli-service > **prometheus-sli-service:0.1.0**
+- [ ] argo-service > **argo-service:0.1.0**
 - [ ] servicenow-service > **servicenow-service:0.1.x**
 - [ ] notification-service > **notification-service:0.3.x**
 
@@ -63,7 +63,7 @@ follow https://github.com/keptn/keptn/wiki/Keptn-Contrib-Release-Checklist Step 
 - [ ] upgrade script from keptn 0.4.0, 0.5.0 to keptn 0.6.0 available (**to be decided**)
 - [ ] each service has a README.md explaining the service's core functionality
 - [ ] update version compatibilities in README.md of keptn/keptn
-- [ ] all feature/bugfix/hotfix branches merged into develop
+- [ ] all feature/bugfix/hotfix branches merged into master
 - [ ] inactive branches deleted
 - [ ] installer/manifests/keptn/uniform-services.yaml updated, i.e., use **x.x.x** tags
 - [ ] installer/manifests/keptn/uniform-services-openshift.yaml updated, i.e., use **x.x.x** tags 
@@ -79,7 +79,7 @@ follow https://github.com/keptn/keptn/wiki/Keptn-Contrib-Release-Checklist Step 
 - [ ] use latest go-utils (run: `go get github.com/keptn/go-utils@x.y.z`)
 - [ ] release notes are up-to-date
 - [ ] releasenotes_develop.md renamed to releasenotes_**Vx.x.x**.md
-- [ ] _on develop branch:_ `git commit`
+- [ ] _on master branch:_ `git commit`
 - [ ] release-x.x.x branch created: `git checkout -b release-x.x.x`
 - [ ] changes pushed to release branch: `git push` > Travis built image > see [DockerHub](https://cloud.docker.com/u/keptn/repository/list) & see [GCP Cloud Storage](https://console.cloud.google.com/storage/browser/keptn-cli?project=sai-research)
 
@@ -151,6 +151,7 @@ Check on GCP Cloud Storage:
 - [ ] dynatrace-sli-service > **dynatrace-sli-service:0.2.0**
 - [ ] prometheus-service > **prometheus-service:0.3.0**
 - [ ] prometheus-sli-service > **prometheus-sli-service:0.1.0**
+- [ ] argo-service > **argo-service:0.1.0**
 - [ ] servicenow-service > **servicenow-service:0.1.x**
 - [ ] notification-service > **notification-service:0.3.x**
 
@@ -198,8 +199,8 @@ Check on GCP Cloud Storage:
 Release Keptn
 - [ ] Keptn on GitHub released based on release notes
 - [ ] **release-x.x.x** branch tagged with **x.x.x**
-- [ ] PR from **release-x.x.x** (and depending on the changes also from **master**) to **develop**
-- [ ] new (empty) release notes (releasenotes_develop.md) file on develop branch
+- [ ] PR from **release-x.x.x** to **master**
+- [ ] new (empty) release notes (releasenotes_develop.md) file on master branch
 
 ---
 ### Final steps
