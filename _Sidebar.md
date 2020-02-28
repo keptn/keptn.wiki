@@ -1,1 +1,1 @@
-[https://github.com/keptn/keptn/issues?utf8=%E2%9C%93&q=is%3Aissue+%22Release+0.%22+in%3Atitle+](https://github.com/keptn/keptn/issues?utf8=%E2%9C%93&q=is%3Aissue+%22Release+0.%22+in%3Atitle+)
+[See previous release issues](https://github.com/keptn/keptn/issues?utf8=%E2%9C%93&q=is%3Aissue+%22Release+0.%22+in%3Atitle+)
