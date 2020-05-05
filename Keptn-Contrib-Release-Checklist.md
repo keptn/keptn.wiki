@@ -8,6 +8,7 @@
   - [ ] release-x.x.x branch created: `git checkout -b release-x.x.x`
   - [ ] _on release-x.x.x branch_: deploy/*.yaml updated, i.e., use **x.x.x** tags for service images
   - [ ] changes pushed to release branch: `git push` > Travis built image > see [DockerHub](https://cloud.docker.com/u/keptn/repository/list)
+  - [ ] If applicable: keptn upgrader job needs to be updated to consider the latest version of the service, e.g., **x.x.x** 
 
 ### Step 2 - Testing
 
