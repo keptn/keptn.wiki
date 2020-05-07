@@ -14,7 +14,7 @@
 - [ ] master branch tagged (happens automatically with GitHub release)
 
 ---
-### Step 2 - Release of keptn/spec
+### Step 2 - Release of keptn/spec (if needed)
 
 **Result:** spec > **spec:a.b.c**
 
@@ -106,12 +106,13 @@ Check on GCP Cloud Storage:
 
 ---
 ### Step 6 - Preparation phase
-- [ ] keptn.sh/docs is up-to-date
+- [ ] keptn.sh/docs/integrations/ is up-to-date
+- [ ] keptn.sh/docs/ is up-to-date
 - [ ] keptn-sockshop/carts released 
 
 ---
 ### Step 7- Test phase
-- [ ] upgrade script tested
+- [ ] upgrade job tested
 - [ ] download of **keptn CLI x.x.x** > [ToDo: LINK to CLI](https://console.cloud.google.com/storage/browser/keptn-cli/x.x.x-20191204.1329)
 - [ ] install keptn cli and execute: `keptn version`
 - [ ] For keptn-contrib services: follow https://github.com/keptn/keptn/wiki/Keptn-Contrib-Release-Checklist Step 2
@@ -174,7 +175,7 @@ follow https://github.com/keptn/keptn/wiki/Keptn-Contrib-Release-Checklist Step 
 - [ ] _on release-x.x.x branch:_ installer/manifests/logging/mongodb-datastore/mongodb-datastore-distributor.yaml updated, i.e., use **tag** tags for distributor image
 - [ ] _on release-x.x.x branch:_ installer/manifests/installer/installer.yaml updated, i.e., reference to **tag** 
 - [ ] _on release-x.x.x branch:_ upgradeKeptn.sh updated, i.e., reference to **tag**
-- [ ] PR from release-x.x.x to master (**only for GA releases, not for alpha, beta, etc...**)
+- [ ] PR from release-x.x.x to master (**only if needed**)
 - [ ] Travis built image > see [DockerHub](https://cloud.docker.com/u/keptn/repository/list)
 
 Check on DockerHub: 
@@ -200,7 +201,7 @@ Check on GCP Cloud Storage:
 Release Keptn
 - [ ] Keptn on GitHub released based on release notes
 - [ ] **release-x.x.x** branch tagged with **x.x.x**
-- [ ] PR from **release-x.x.x** to **master**
+- [ ] PR from **release-x.x.x** to **master** (**only if needed**)
 - [ ] new (empty) release notes (releasenotes_develop.md) file on master branch
 
 ---
