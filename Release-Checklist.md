@@ -76,7 +76,6 @@ follow https://github.com/keptn/keptn/wiki/Keptn-Contrib-Release-Checklist Step 
 ### Step 5 - Release of Keptn
 - [ ] upgrade job available (from last version to current one)
 - [ ] upgrade docs available
-- [ ] update information in README.md regarding current Keptn version
 - [ ] update git submodule for *specification* directory in keptn release branch (e.g., `cd specification && git fetch && git checkout a.b.c && cd .. && git add specification && git commit -m "updated spec to a.b.c" && git push`) 
    - **Note**: In case the `specification` directory in the keptn/keptn repo is empty, execute the following command **before**: `git submodule update --init`.
 - [ ] all feature/bugfix/hotfix branches merged into master
