@@ -1,35 +1,48 @@
 # Keptn x.x.x
 
+## Preprations
+
+* Finish all stories, issues, etc... defined within the release
+* Ensure documentation has been prepared (e.g., keptn.sh/docs); also, each service has a README.md explaining the service's core functionality
+* If not already defined, discuss (e.g, within the community meeting) the preferred version number (e.g., major release vs. minor release vs. patch release) for keptn/keptn and keptn/go-utils (e.g., keptn/go-utils:vx.x.x and keptn/keptn:x.x.x - we try to use the same major/minor version for keptn/keptn and keptn/go-utils)
+* Discuss (e.g., within the community meeting) the preferred version number for the Keptn spec (e.g., keptn/spec:a.b.c)
+* Set a release date
+* Create a new issue called "Release x.y.z" in keptn/keptn using this template
+* Define which keptn-contrib services should be part of this release (e.g., to keep compatibility)
+* Pipeline on master branch of keptn/go-utils needs to be green 
+* Pipeline on master branch of keptn/keptn needs to be green (e.g., keptn/keptn:x.y.z)
+* Notify https://github.com/keptn/tutorials owners about the upcoming release
+
 **Release Date: <= $ENTER_RELEASE_DATE**
 
 ---
-### Step 1 - Release of keptn/examples
+### Step 1 - Release of keptn/spec:a.b.c (if needed)
 
-**Result:** examples> **examples:x.x.x**
+**Artefact:** GitHub Release ``keptn/spec:a.b.c`` (sometimes also referred to ``spec.keptn.sh/a.b.c``)
 
-- [ ] all feature/bugfix/hotfix branches merged into master
+**Note**: [Spec repo](https://github.com/keptn/spec) has ongoing discussions within PRs (and branches).
+
+- [ ] make sure all release-relevant PRs/discussions are resolved and merged into master
+- [ ] GitHub Release/Tag on master branch
+
+---
+### Step 2 - Release of keptn/examples
+
+**Artefact:** GitHub Release **keptn/examples:x.x.x** (note: we use the same version as keptn/keptn)
+
+**Note**: [keptn/examples](https://github.com/keptn/examples) has ongoing discussions within PRs (and branches).
+
+- [ ] all release-relevant feature/bugfix/hotfix branches merged into master
 - [ ] inactive branches deleted
 - [ ] Update README.md with links to Maintained Examples and Keptn Usecases (not for beta releases)
 - [ ] examples on [GitHub released](https://github.com/keptn/examples/releases) based on release notes
 - [ ] master branch tagged (happens automatically with GitHub release)
 
----
-### Step 2 - Release of keptn/spec (if needed)
-
-**Result:** spec > **spec:a.b.c**
-
-**Note**: [Spec repo](https://github.com/keptn/spec) has ongoing discussions within PRs (and branches).
-
-- [ ] make sure all relevant PRs/discussions are resolved and merged
-- [ ] GitHub Release/Tag on master branch
-- [ ] update git submodule for *specification* directory in keptn release branch (e.g., `cd specification && git fetch && git checkout a.b.c && cd .. && git add specification && git commit -m "updated spec to a.b.c" && git push`) 
-   - **Note**: In case the `specification` directory in the keptn/keptn repo is empty, execute the following command **before**: `git submodule update --init`.
-- [ ] note spec version in Keptn Release
 
 --- 
 ### Step 3 - Release of Keptn go-utils
 
-**Result:** go-utils > **go-utils:vx.x.x**
+**Artefact:** GitHub Release of `keptn/go-utils:vx.x.x` (please note the `v` in the version) which can be used in GoLang using `go get github.com/keptn/go-utils@vx.x.x`)
 
 - [ ] all feature/bugfix/hotfix branches merged into master
 - [ ] inactive branches deleted
@@ -61,9 +74,11 @@ follow https://github.com/keptn/keptn/wiki/Keptn-Contrib-Release-Checklist Step 
 
 ---
 ### Step 5 - Release of Keptn
-- [ ] upgrade script from keptn 0.4.0, 0.5.0 to keptn 0.6.0 available (**to be decided**)
-- [ ] each service has a README.md explaining the service's core functionality
-- [ ] update version compatibilities in README.md of keptn/keptn
+- [ ] upgrade job available (from last version to current one)
+- [ ] upgrade docs available
+- [ ] update information in README.md regarding current Keptn version
+- [ ] update git submodule for *specification* directory in keptn release branch (e.g., `cd specification && git fetch && git checkout a.b.c && cd .. && git add specification && git commit -m "updated spec to a.b.c" && git push`) 
+   - **Note**: In case the `specification` directory in the keptn/keptn repo is empty, execute the following command **before**: `git submodule update --init`.
 - [ ] all feature/bugfix/hotfix branches merged into master
 - [ ] inactive branches deleted
 - [ ] installer/manifests/keptn/uniform-services.yaml updated, i.e., use **x.x.x** tags
@@ -77,16 +92,17 @@ follow https://github.com/keptn/keptn/wiki/Keptn-Contrib-Release-Checklist Step 
 - [ ] installer/manifests/logging/mongodb-datastore/k8s/mongodb-datastore.yaml updated, i.e., use **x.x.x** tags
 - [ ] installer/manifests/logging/mongodb-datastore/openshift/mongodb-datastore.yaml updated, i.e., use **x.x.x** tags
 - [ ] installer/manifests/logging/mongodb-datastore/mongodb-datastore-distributor.yaml updated, i.e., use **x.x.x** tags
-- [ ] use latest go-utils (run: `go get github.com/keptn/go-utils@x.y.z`)
-- [ ] release notes are up-to-date
+- [ ] use latest go-utils (run: `go get github.com/keptn/go-utils@vx.x.x`) in all sub-folders that use it (see [this code snippet](https://github.com/keptn/go-utils/blob/247b98ef868c6234cf5cb5f852551c4746d472ea/.travis.yml#L56-L69) to use an example)
+- [ ] Keptn release notes are up-to-date
+- [ ] note spec version in Keptn Release Notes
 - [ ] releasenotes_develop.md renamed to releasenotes_**Vx.x.x**.md
-- [ ] _on master branch:_ `git commit`
 - [ ] release-x.x.x branch created: `git checkout -b release-x.x.x`
 - [ ] changes pushed to release branch: `git push` > Travis built image > see [DockerHub](https://cloud.docker.com/u/keptn/repository/list) & see [GCP Cloud Storage](https://console.cloud.google.com/storage/browser/keptn-cli?project=sai-research)
+- [ ] Ask stakeholders to review the release notes (**Do not use a GitHub DRAFT Release, it does not allow editing from multiple parties at the same time and we will lose changes**)
 
 Check on DockerHub: 
 - [ ] api:x.x.x
-- [ ] bridge:x.x.x
+- [ ] bridge2:x.x.x
 - [ ] configuration-service:x.x.x
 - [ ] distributor:x.x.x
 - [ ] eventbroker-go:x.x.x
@@ -97,22 +113,32 @@ Check on DockerHub:
 - [ ] mongodb-datastore:x.x.x
 - [ ] openshift-route-service:x.x.x
 - [ ] shipyard-service:x.x.x
-- [ ] wait-service:x.x.x
 - [ ] remediation-service:x.x.x
 - [ ] installer:x.x.x
 
 Check on GCP Cloud Storage: 
 - [ ] keptn cli x.x.x
 
----
-### Step 6 - Preparation phase
-- [ ] keptn.sh/docs/integrations/ is up-to-date
-- [ ] keptn.sh/docs/ is up-to-date
-- [ ] keptn-sockshop/carts released 
+Notify certain users and stakeholders about the release, such that they can test it and ensure compatibility with their services/docs. Make sure to provide instructions on how to download the CLI and install Keptn. **Make sure to let them know that this might not the final release, rather that it is a release candidate.**
+
+- [ ] Notify https://github.com/keptn/tutorials CODEOWNERS
+- [ ] Notify https://github.com/keptn-contrib repo owners
+- [ ] Notify https://github.com/keptn-sandbox repo owners
 
 ---
-### Step 7- Test phase
-- [ ] upgrade job tested
+### Step 6 - Preparation phase
+- [ ] keptn-sockshop/carts released 
+- [ ] keptn.sh/docs/integrations/ is up-to-date
+- [ ] keptn.sh/docs/ is up-to-date
+- [ ] tutorials.keptn.sh might not be up-to-date, but a pull request is ready to go to stay compatible
+
+
+---
+### Step 7 - Test phase
+- [ ] upgrade job tested for full installation (GKE or K3s)
+- [ ] upgrade job tested for quality-gates/control-plane installation (GKE or K3s)
+- [ ] upgrade job tested for full installation (OpenShift 3.11 or MiniShift)
+- [ ] upgrade job tested for quality-gates/control-plane installation (OpenShift 3.11 or MiniShift)
 - [ ] download of **keptn CLI x.x.x** > [ToDo: LINK to CLI](https://console.cloud.google.com/storage/browser/keptn-cli/x.x.x-20191204.1329)
 - [ ] install keptn cli and execute: `keptn version`
 - [ ] For keptn-contrib services: follow https://github.com/keptn/keptn/wiki/Keptn-Contrib-Release-Checklist Step 2
@@ -180,7 +206,7 @@ follow https://github.com/keptn/keptn/wiki/Keptn-Contrib-Release-Checklist Step 
 
 Check on DockerHub: 
 - [ ] api:x.x.x
-- [ ] bridge:x.x.x
+- [ ] bridge2:x.x.x
 - [ ] configuration-service:x.x.x
 - [ ] distributor:x.x.x
 - [ ] eventbroker-go:x.x.x
@@ -192,7 +218,6 @@ Check on DockerHub:
 - [ ] openshift-route-service:x.x.x
 - [ ] remediation-service:x.x.x
 - [ ] shipyard-service:x.x.x
-- [ ] wait-service:x.x.x
 - [ ] installer:x.x.x
 
 Check on GCP Cloud Storage: 
