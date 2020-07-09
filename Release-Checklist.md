@@ -121,8 +121,8 @@ Check on DockerHub:
 - [ ] remediation-service:x.x.x
 
 Check on GCP Cloud Storage: 
-- [ ] keptn cli x.x.x
-- [ ] keptn Helm Chart x.x.x
+- [ ] keptn-cli x.x.x
+- [ ] keptn-installer x.x.x
 
 
 Notify certain users and stakeholders about the release, such that they can test it and ensure compatibility with their services/docs. Make sure to provide instructions on how to download the CLI and install Keptn. **Make sure to let them know that this might not the final release, rather that it is a release candidate.**
@@ -234,7 +234,8 @@ Check on DockerHub:
 - [ ] shipyard-service:x.x.x
 
 Check on GCP Cloud Storage: 
-- [ ] keptn cli x.x.x
+- [ ] keptn-cli x.x.x
+- [ ] keptn-installer x.x.x
 
 Release Keptn
 - [ ] Keptn on GitHub released based on release notes
