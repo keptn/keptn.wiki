@@ -136,6 +136,7 @@ Notify certain users and stakeholders about the release, such that they can test
 
 - [ ] keptn-sockshop/carts released 
 - [ ] keptn.sh/docs/integrations/ is up-to-date
+- [ ] keptn CLI command docu generated and updated on keptn.sh/docs/x.x.x/reference/cli/commands/
 - [ ] keptn.sh/docs/ is up-to-date
 - [ ] tutorials.keptn.sh might not be up-to-date, but a pull request is ready to go to stay compatible
 
