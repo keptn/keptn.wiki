@@ -1,7 +1,7 @@
 ### Step 1 - Create release branch of keptn-contrib service version x.x.x
 
   - [ ] all (relevant) feature/bugfix/hotfix branches merged into **master** and inactive branches deleted
-  - [ ] _on master branch:_ use latest go-utils (run: `go get github.com/keptn/go-utils@x.y.z`)
+  - [ ] _on master branch:_ use latest go-utils (run: `go get github.com/keptn/go-utils@v0.y.z`)
   - [ ] _on master branch:_ version bump (if necessary; some services use git tags or release branch naming rules for that)
   - [ ] _on master branch:_ release notes are up-to-date
   - [ ] _on master branch:_ **releasenotes_develop.md** renamed to releasenotes_**Vx.x.x**.md; new **releasenotes_develop.md** created 
