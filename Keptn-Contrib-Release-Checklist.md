@@ -22,6 +22,6 @@
   - [ ] `git commit` and `git push`
   - [ ] Travis built image > see [DockerHub](https://cloud.docker.com/u/keptn/repository/list)
   - [ ] service on GitHub released based on release notes
-  - [ ] release branch tagged - no more changes allowed on release branch allowed!!!
+  - [ ] release branch tagged - no more changes allowed on release branch allowed!
   - [ ] PR from release-x.x.x to master (e.g., for bugfixes/last minute changes)
   - [ ] _on master branch_: deploy/*.yaml updated, i.e., use **latest** tag for service images
