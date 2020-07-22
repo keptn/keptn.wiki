@@ -14,10 +14,11 @@
 * Pipeline on master branch of keptn/keptn needs to be green (e.g., keptn/keptn:x.y.z)
 * Notify https://github.com/keptn/tutorials owners about the upcoming release
 
-**Release Date: <= $ENTER_RELEASE_DATE**
+
+
+**Release Date: <= July XX th, 2020**
 
 ---
-
 ### Step 1 - Release of keptn/spec
 
 **Artifact:** GitHub Release ``keptn/spec:x.x.x`` (also referred as ``spec.keptn.sh/x.x.x``)
@@ -40,7 +41,25 @@
 - [ ] Released examples on [GitHub](https://github.com/keptn/examples/releases) based on release notes -> master branch tagged
 
 --- 
-### Step 3 - Release of Keptn go-utils
+### Step 3 - Release of Keptn kubernetes-utils
+
+**Artifact:** GitHub Release of `keptn/kubernetes-utils:vx.x.x` 
+
+**Note:** The `v` in the version, which can be used in GoLang using `go get github.com/keptn/kubernetes-utils@vx.x.x`
+
+- [ ] All feature/bugfix/hotfix branches are merged into master
+- [ ] Inactive branches are deleted
+- [ ] Created `release-x.x.x` branch: `git checkout -b release-x.x.x`
+- [ ] _on release-x.x.x branch:_ release notes are up-to-date
+- [ ] _on release-x.x.x branch:_ version bump
+- [ ] _on release-x.x.x branch:_ releasenotes_develop.md renamed to releasenotes_**Vx.x.x**.md
+- [ ] _on release-x.x.x branch:_ `git commit`
+- [ ] Released kubernetes-utils on GitHub based on release notes (*Attention:*  the prefix **v** for the version name) -> release-x.x.x branch tagged
+- [ ] PR from release-x.x.x to master
+- [ ] Created new and empty release notes (releasenotes_develop.md) file on master branch
+
+--- 
+### Step 4 - Release of Keptn go-utils
 
 **Artifact:** GitHub Release of `keptn/go-utils:vx.x.x` 
 
@@ -48,17 +67,17 @@
 
 - [ ] All feature/bugfix/hotfix branches are merged into master
 - [ ] Inactive branches are deleted
-- [ ] _on master branch:_ release notes are up-to-date
-- [ ] _on master branch:_ version bump
-- [ ] _on master branch:_ releasenotes_develop.md renamed to releasenotes_**Vx.x.x**.md
-- [ ] _on master branch:_ `git commit`
 - [ ] Created `release-x.x.x` branch: `git checkout -b release-x.x.x`
+- [ ] _on release-x.x.x branch:_ release notes are up-to-date
+- [ ] _on release-x.x.x branch:_ version bump
+- [ ] _on release-x.x.x branch:_ releasenotes_develop.md renamed to releasenotes_**Vx.x.x**.md
+- [ ] _on release-x.x.x branch:_ `git commit`
+- [ ] Released go-utils on GitHub based on release notes (*Attention:*  the prefix **v** for the version name) -> release-x.x.x branch tagged
 - [ ] PR from release-x.x.x to master
-- [ ] Released go-utils on GitHub based on release notes (*Attention:*  the prefix **v** for the version name) -> master branch tagged
 - [ ] Created new and empty release notes (releasenotes_develop.md) file on master branch
 
 ---
-### Step 4 - Release of keptn-contrib services
+### Step 5 - Release of keptn-contrib services
 
 **Please update version tags of below services accordingly; use semantic versioning**
 
@@ -75,33 +94,23 @@
 follow https://github.com/keptn/keptn/wiki/Keptn-Contrib-Release-Checklist Step 1
 
 ---
-### Step 5 - Release of Keptn
+### Step 6 - Release of Keptn
 - [ ] Upgrade job available (from last version to current one)
 - [ ] Upgrade docs available
 - [ ] Git submodule for *specification* directory in keptn release branch are updated (e.g., `cd specification && git fetch && git checkout a.b.c && cd .. && git add specification && git commit -m "updated spec to a.b.c" && git push`) 
    - **Note**: In case the `specification` directory in the keptn/keptn repo is empty, execute the following command **before**: `git submodule update --init`.
 - [ ] All feature/bugfix/hotfix branches are merged into master
 - [ ] Inactive branches are deleted
-
-<!--TODO: -->
-Is this still necessary?
-- [ ] installer/manifests/keptn/uniform-services.yaml updated, i.e., use **x.x.x** tags
-- [ ] installer/manifests/keptn/uniform-services-openshift.yaml updated, i.e., use **x.x.x** tags 
-- [ ] installer/manifests/keptn/uniform-distributors.yaml updated, i.e., use **x.x.x** tags 
-- [ ] installer/manifests/keptn/uniform-distributors-openshift.yaml updated, i.e., use **x.x.x** tags
-- [ ] installer/manifests/keptn/core.yaml updated, i.e., use **x.x.x** tags for service images
-- [ ] installer/manifests/keptn/continuous-deployment.yaml updated, i.e., use **x.x.x** tags
-- [ ] installer/manifests/keptn/continuous-operations.yaml updated, i.e., use **x.x.x** tags
-- [ ] installer/manifests/keptn/quality-gates.yaml updated, i.e., use **x.x.x** tags
-- [ ] installer/manifests/logging/mongodb-datastore/k8s/mongodb-datastore.yaml updated, i.e., use **x.x.x** tags
-- [ ] installer/manifests/logging/mongodb-datastore/openshift/mongodb-datastore.yaml updated, i.e., use **x.x.x** tags
-- [ ] installer/manifests/logging/mongodb-datastore/mongodb-datastore-distributor.yaml updated, i.e., use **x.x.x** tags
-
-Continue here: 
 - [ ] Latest go-utils version is used (run: `go get github.com/keptn/go-utils@vx.x.x`) in all sub-folders that use it (see [this code snippet](https://github.com/keptn/go-utils/blob/247b98ef868c6234cf5cb5f852551c4746d472ea/.travis.yml#L56-L69) to use an example)
+- [ ] Latest kubernetes-utils version is used (run: `go get github.com/keptn/kubernetes-utils@vx.x.x`) in all sub-folders that use it: `api`, `cli`, `configuration-service`, `gatekeeper-service`, `helm-service`.
 - [ ] Keptn release notes are up-to-date and spec version is referenced in release notes 
 - [ ] releasenotes_develop.md renamed to releasenotes_**Vx.x.x**.md
 - [ ] Created `release-x.x.x` branch: `git checkout -b release-x.x.x`
+- [ ] _on release-x.x.x branch:_ Set release version in: `installer/manifests/keptn/Chart.yaml` 
+- [ ] _on release-x.x.x branch:_ Set release version in: `installer/manifests/keptn/charts/continuous-delivery/Chart.yaml` 
+- [ ] _on release-x.x.x branch:_ Set release version in: `installer/manifests/keptn/charts/continuous-delivery/charts/openshift/Chart.yaml` 
+- [ ] _on release-x.x.x branch:_ Set release version in: `installer/manifests/keptn/charts/control-plane/Chart.yaml` 
+- [ ] _on release-x.x.x branch:_ Set release version in: `installer/manifests/keptn/charts/control-plane/charts/mongodb/Chart.yaml` 
 - [ ] Changes pushed to release branch: `git push` > Travis built image > see [DockerHub](https://cloud.docker.com/u/keptn/repository/list) & see [GCP Cloud Storage](https://console.cloud.google.com/storage/browser/keptn-cli?project=sai-research)
 - [ ] Ask stakeholders to review the release notes (*Note:* Do not use a GitHub DRAFT Release, it does not allow editing from multiple parties at the same time and we will lose changes**)
 
@@ -132,16 +141,16 @@ Notify certain users and stakeholders about the release, such that they can test
 - [ ] Notify https://github.com/keptn-sandbox repo owners
 
 ---
-### Step 6 - Preparation phase
+### Step 7 - Preparation phase
 
 - [ ] keptn-sockshop/carts released 
 - [ ] keptn.sh/docs/integrations/ is up-to-date
 - [ ] keptn CLI command docu generated and updated on keptn.sh/docs/x.x.x/reference/cli/commands/
 - [ ] keptn.sh/docs/ is up-to-date
-- [ ] tutorials.keptn.sh might not be up-to-date, but a pull request is ready to go to stay compatible
+- [ ] tutorials.keptn.sh: update of tutorials in this branch: xyz
 
 ---
-### Step 7 - Test phase
+### Step 8 - Test phase
 
 Upgrader:
 - [ ] Upgrade job tested for full installation (GKE or K3s)
@@ -155,10 +164,10 @@ Tests:
 - [ ] For keptn-contrib services: follow https://github.com/keptn/keptn/wiki/Keptn-Contrib-Release-Checklist Step 2
 - [ ] Pre-view of **keptn.sh/docs** > [ToDo: LINK]()
 - [ ] GCP - GKE - **Keptn core team**
-  - [ ] installation: `keptn install -p=gke --keptn-version=release-x.x.x --use-case=quality-gates`
+  - [ ] installation: `keptn install`
     - [ ] quality gates UC completed according to keptn.sh/docs with Dynatrace
     - [ ] quality gates UC completed according to keptn.sh/docs with Prometheus
-  - [ ] Installation: `keptn install -p=gke --keptn-version=release-x.x.x`
+  - [ ] Installation: `keptn install --use-case=continuous-delivery`
     - [ ] All tutorials completed with Dynatrace
         - [ ] Onboarding a Service
         - [ ] Deployments with Quality Gates
@@ -171,51 +180,40 @@ Tests:
   - [ ] Bridge verified
   - [ ] Delete a project used in the use cases: `keptn delete project`
   - [ ] Uninstall Keptn from cluster: `keptn uninstall`
-  - [ ] Update https://keptn.sh/docs/x.x.x/installation/setup-keptn/ based on used K8s version
+  - [ ] Update https://keptn.sh/docs/x.x.x/operate/install/ based on used K8s version
 - [ ] Azure - AKS
-  - [ ] Update https://keptn.sh/docs/x.x.x/installation/setup-keptn/ based on used K8s version
+  - [ ] Update https://keptn.sh/docs/x.x.x/operate/install/ based on used K8s version
 - [ ] AWS - EKS
-  - [ ] Update https://keptn.sh/docs/x.x.x/installation/setup-keptn/ based on used K8s version
+  - [ ] All tutorials completed with Dynatrace
+      - [ ] Onboarding a Service
+      - [ ] Deployments with Quality Gates
+      - [ ] Up-scale with Dynatrace
+      - [ ] Self-healing with Feature Flags
+  - [ ] Update https://keptn.sh/docs/x.x.x/operate/install/ based on used K8s version
 - [ ] OpenShift 3.11
-  - [ ] Update https://keptn.sh/docs/x.x.x/installation/setup-keptn/ based on used K8s version
+  - [ ] Update https://keptn.sh/docs/x.x.x/operate/install/ based on used K8s version
 - [ ] Kubernetes (e.g., Rancher)
-  - [ ] Update https://keptn.sh/docs/x.x.x/installation/setup-keptn/ based on used K8s version
+  - [ ] Update https://keptn.sh/docs/x.x.x/operate/install/ based on used K8s version
 
 ---
-### Step 8 - Official release of keptn-contrib services
+### Step 9 - Official release of keptn-contrib services
 
 **foreach:**
 - [ ] dynatrace-service > **dynatrace-service:x.x.x**
 - [ ] dynatrace-sli-service > **dynatrace-sli-service:x.x.x**
 - [ ] prometheus-service > **prometheus-service:x.x.x**
-- [ ] prometheus-sli-service > **prometheus-sli-service:x.x.x**
-- [ ] argo-service > **argo-service:x.x.x**
+- [ ] prometheus-sli-service > **prometheus-sli-service:x.x.x** 
+- [ ] argo-service > **argo-service:x.x.x** 
 - [ ] servicenow-service > **servicenow-service:x.x.x**
-- [ ] notification-service > **notification-service:x.x.x**
+- [ ] notification-service > **notification-service:x.x.x**  
 - [ ] unleash-service > **unleash-service:x.x.x**
 
 follow https://github.com/keptn/keptn/wiki/Keptn-Contrib-Release-Checklist Step 3
 
 ---
-### Step 9 - Official release of Keptn
+### Step 10 - Official release of Keptn
 
 **Note**: Some steps are only for GA releases, not for alpha, beta, etc.
-
-<!--TODO: -->
-Is this still necessary?
-- [ ] _on release-x.x.x branch:_ installer/manifests/keptn/uniform-services.yaml updated, i.e., reference to **tag**
-- [ ] _on release-x.x.x branch:_ installer/manifests/keptn/uniform-services-openshift.yaml updated, i.e., reference to **tag**
-- [ ] _on release-x.x.x branch:_ installer/manifests/keptn/uniform-distributors.yaml updated, i.e., reference to **tag**
-- [ ] _on release-x.x.x branch:_ installer/manifests/keptn/uniform-distributors-openshift.yaml updated, i.e., ref to **tag**
-- [ ] _on release-x.x.x branch:_ installer/manifests/keptn/core.yaml updated, i.e., env variables reference to **tag**
-- [ ] _on release-x.x.x branch:_ installer/manifests/keptn/core-distributors.yaml updated, i.e., env variables reference to **tag**
-- [ ] _on release-x.x.x branch:_installer/manifests/logging/mongodb-datastore/k8s/mongodb-datastore.yaml updated, i.e., use **tag** tags for mongodb-datastore image
-- [ ] _on release-x.x.x branch:_ installer/manifests/logging/mongodb-datastore/openshift/mongodb-datastore.yaml updated, i.e., use **tag** tags for mongodb-datastore image
-- [ ] _on release-x.x.x branch:_ installer/manifests/logging/mongodb-datastore/mongodb-datastore-distributor.yaml updated, i.e., use **tag** tags for distributor image
-- [ ] _on release-x.x.x branch:_ installer/manifests/installer/installer.yaml updated, i.e., reference to **tag** 
-- [ ] _on release-x.x.x branch:_ upgradeKeptn.sh updated, i.e., reference to **tag**
-
-Continue here: 
 - [ ] PR from release-x.x.x to master (**only if needed**)
 - [ ] Travis built image > see [DockerHub](https://cloud.docker.com/u/keptn/repository/list)
 
@@ -246,7 +244,7 @@ Release Keptn
 
 ---
 ### Final steps
-- [ ] Update **Get Started** on keptn.sh with newest release (**only for GA, not for alpha/beta releases**)
+- [ ] Update **Quick Start** on keptn.sh with newest release (**only for GA, not for alpha/beta releases**)
 - [ ] Update [get.keptn.sh repo](https://github.com/keptn/get.keptn.sh) (which auto-uploads to get.keptnsh S3 bucket with) newest release (**only for GA, not for alpha/beta releases**)
 - [ ] Release of keptn.sh
 - [ ] Send out Slack/Twitter notification
