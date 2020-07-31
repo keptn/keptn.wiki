@@ -247,6 +247,7 @@ Release Keptn
 - [ ] Update **Quick Start** on keptn.sh with newest release (**only for GA, not for alpha/beta releases**)
 - [ ] Update [get.keptn.sh repo](https://github.com/keptn/get.keptn.sh) (which auto-uploads to get.keptnsh S3 bucket with) newest release (**only for GA, not for alpha/beta releases**)
 - [ ] Release of keptn.sh
+- [ ] Add release notes to: http://localhost:1313/docs/news/release_announcements/
 - [ ] Send out Slack/Twitter notification
 - [ ] Send out Release-Email
 - [ ] Make sure any (relevant) changes to the release checklist are also saved in the [wiki](https://github.com/keptn/keptn/wiki/Release-Checklist)
