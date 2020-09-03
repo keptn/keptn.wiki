@@ -231,6 +231,7 @@ Check on DockerHub:
 - [ ] openshift-route-service:x.x.x
 - [ ] remediation-service:x.x.x
 - [ ] shipyard-service:x.x.x
+- [ ] shipyard-controller:x.x.x
 
 Check on GCP Cloud Storage: 
 - [ ] keptn-cli x.x.x
