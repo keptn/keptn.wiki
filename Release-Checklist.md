@@ -21,7 +21,7 @@
 ---
 ### Step 1 - Release of keptn/spec
 
-**Artifact:** GitHub Release ``keptn/spec:x.x.x`` (also referred as ``spec.keptn.sh/x.x.x``)
+**Artifact:** GitHub Release `keptn/spec:x.x.x` (also referred as ``spec.keptn.sh/x.x.x``)
 
 **Note**: [Spec repo](https://github.com/keptn/spec) has ongoing discussions within PRs and branches.
 
@@ -31,7 +31,7 @@
 ---
 ### Step 2 - Release of keptn/examples
 
-**Artifact:** GitHub Release ``keptn/examples:x.x.x``
+**Artifact:** GitHub Release `keptn/examples:x.x.x`
 
 **Note**: Use the same version as for keptn/keptn.
 
@@ -95,7 +95,7 @@ follow https://github.com/keptn/keptn/wiki/Keptn-Contrib-Release-Checklist Step 
 
 ---
 ### Step 6 - Release of Keptn
-- [ ] Upgrade job available (from last version to current one)
+- [ ] Upgrade command (`keptn upgrade`) ready (from last version to current one)
 - [ ] Upgrade docs available
 - [ ] Git submodule for *specification* directory in keptn release branch are updated (e.g., `cd specification && git fetch && git checkout a.b.c && cd .. && git add specification && git commit -m "updated spec to a.b.c" && git push`) 
    - **Note**: In case the `specification` directory in the keptn/keptn repo is empty, execute the following command **before**: `git submodule update --init`.
@@ -127,13 +127,11 @@ Check on DockerHub:
 - [ ] mongodb-datastore:x.x.x
 - [ ] openshift-route-service:x.x.x
 - [ ] shipyard-service:x.x.x
-- [ ] shipyard-controller:x.x.x
 - [ ] remediation-service:x.x.x
 
 Check on GCP Cloud Storage: 
 - [ ] keptn-cli x.x.x
 - [ ] keptn-installer x.x.x
-
 
 Notify certain users and stakeholders about the release, such that they can test it and ensure compatibility with their services/docs. Make sure to provide instructions on how to download the CLI and install Keptn. **Make sure to let them know that this might not the final release, rather that it is a release candidate.**
 
@@ -154,16 +152,16 @@ Notify certain users and stakeholders about the release, such that they can test
 ### Step 8 - Test phase
 
 Upgrader:
-- [ ] Upgrade job tested for full installation (GKE or K3s)
-- [ ] Upgrade job tested for quality-gates/control-plane installation (GKE or K3s)
-- [ ] Upgrade job tested for full installation (OpenShift 3.11 or MiniShift)
-- [ ] Upgrade job tested for quality-gates/control-plane installation (OpenShift 3.11 or MiniShift)
+- [ ] Upgrade command tested for full installation (GKE or K3s)
+- [ ] Upgrade command tested for quality-gates/control-plane installation (GKE or K3s)
+- [ ] Upgrade command tested for full installation (OpenShift 3.11 or MiniShift)
+- [ ] Upgrade command tested for quality-gates/control-plane installation (OpenShift 3.11 or MiniShift)
 
 Tests:
-- [ ] Download of **keptn CLI x.x.x** > [ToDo: LINK to CLI]()
-- [ ] Install keptn cli and execute: `keptn version`
-- [ ] For keptn-contrib services: follow https://github.com/keptn/keptn/wiki/Keptn-Contrib-Release-Checklist Step 2
-- [ ] Pre-view of **keptn.sh/docs** > [ToDo: LINK]()
+- Download of **keptn CLI x.x.x** > [ToDo: LINK to CLI]()
+- Install keptn cli and execute: `keptn version`
+- For keptn-contrib services: follow https://github.com/keptn/keptn/wiki/Keptn-Contrib-Release-Checklist Step 2
+- Pre-view of **keptn.sh/docs** > [ToDo: LINK]()
 - [ ] GCP - GKE - **Keptn core team**
   - [ ] installation: `keptn install`
     - [ ] quality gates UC completed according to keptn.sh/docs with Dynatrace
@@ -191,8 +189,15 @@ Tests:
       - [ ] Up-scale with Dynatrace
       - [ ] Self-healing with Feature Flags
   - [ ] Update https://keptn.sh/docs/x.x.x/operate/install/ based on used K8s version
-- [ ] OpenShift 3.11
-  - [ ] Update https://keptn.sh/docs/x.x.x/operate/install/ based on used K8s version
+- [ ] (AG) OpenShift 3.11 - MiniShift
+  - [ ] Update https://keptn.sh/docs/x.x.x/operate/install/ based on used OpenShift version
+- [ ] OpenShift 4.x
+  - [ ] All tutorials completed with Dynatrace
+      - [ ] Onboarding a Service
+      - [ ] Deployments with Quality Gates
+      - [ ] Self-healing with Feature Flags
+  - [ ] Update https://keptn.sh/docs/x.x.x/operate/install/ based on used OpenShift version
+  - [ ] Update support matrix on keptn.sh/docs and release notes (key announcement + special thanks to Marc)
 - [ ] Kubernetes (e.g., Rancher)
   - [ ] Update https://keptn.sh/docs/x.x.x/operate/install/ based on used K8s version
 
@@ -203,10 +208,10 @@ Tests:
 - [ ] dynatrace-service > **dynatrace-service:x.x.x**
 - [ ] dynatrace-sli-service > **dynatrace-sli-service:x.x.x**
 - [ ] prometheus-service > **prometheus-service:x.x.x**
-- [ ] prometheus-sli-service > **prometheus-sli-service:x.x.x** 
-- [ ] argo-service > **argo-service:x.x.x** 
-- [ ] servicenow-service > **servicenow-service:x.x.x**
-- [ ] notification-service > **notification-service:x.x.x**  
+- [ ] prometheus-sli-service > **prometheus-sli-service:x.x.x**
+- [ ] argo-service > **argo-service:x.x.x**
+- [ ] servicenow-service > **servicenow-service::x.x.x**
+- [ ] notification-service > **notification-service:x.x.x**
 - [ ] unleash-service > **unleash-service:x.x.x**
 
 follow https://github.com/keptn/keptn/wiki/Keptn-Contrib-Release-Checklist Step 3
@@ -232,7 +237,6 @@ Check on DockerHub:
 - [ ] openshift-route-service:x.x.x
 - [ ] remediation-service:x.x.x
 - [ ] shipyard-service:x.x.x
-- [ ] shipyard-controller:x.x.x
 
 Check on GCP Cloud Storage: 
 - [ ] keptn-cli x.x.x
@@ -241,15 +245,15 @@ Check on GCP Cloud Storage:
 Release Keptn
 - [ ] Keptn on GitHub released based on release notes
 - [ ] **release-x.x.x** branch tagged with **x.x.x**
-- [ ] PR from **release-x.x.x** to **master** (**only if needed**)
+- [ ] Merge PR from **release-x.x.x** to **master** (**only if needed**)
 - [ ] Created new and empty release notes (releasenotes_develop.md) file on master branch
 
 ---
 ### Final steps
 - [ ] Update **Quick Start** on keptn.sh with newest release (**only for GA, not for alpha/beta releases**)
 - [ ] Update [get.keptn.sh repo](https://github.com/keptn/get.keptn.sh) (which auto-uploads to get.keptnsh S3 bucket with) newest release (**only for GA, not for alpha/beta releases**)
-- [ ] Release of keptn.sh
 - [ ] Add release notes to: https://keptn.sh/docs/news/release_announcements/
+- [ ] Release of keptn.sh
 - [ ] Send out Slack/Twitter notification
 - [ ] Send out Release-Email
 - [ ] Make sure any (relevant) changes to the release checklist are also saved in the [wiki](https://github.com/keptn/keptn/wiki/Release-Checklist)
