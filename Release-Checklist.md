@@ -3,6 +3,7 @@
 ## Preparations
 
 * Finish all stories, issues, etc. defined for the release
+* Define a release manager (responsible for driving/leading the release process)
 * Ensure documentation has been prepared (e.g., keptn.sh/docs)
 * Each service has a README.md explaining the core functionality of the service
 * If not already defined, define the preferred version number (e.g., major release vs. minor release vs. patch release) for keptn/keptn and keptn/go-utils (e.g., keptn/go-utils:vx.x.x and keptn/keptn:x.x.x - we try to use the same major/minor version for keptn/keptn and keptn/go-utils)
@@ -16,7 +17,8 @@
 
 
 
-**Release Date: <= July XX th, 2020**
+**Release Date: <= October XX th, 2020**
+**Release Manager: Firstname Lastname (Insert Github Handle here)**
 
 ---
 ### Step 1 - Release of keptn/spec
