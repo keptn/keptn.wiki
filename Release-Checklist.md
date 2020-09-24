@@ -1,5 +1,7 @@
 This document describes the process currently required on how to create a new Keptn release. If you have any questions, ideas, improvements, etc... for this process, please raise it via a [GitHub Issue](https://github.com/keptn/keptn/issues/new/choose).
 
+**AUTOMATION WANTED** - we want to automate this process as much as possible. If you want to help us, please get in touch with us via Slack!
+
 Creating a new Keptn release consists of multiple steps.
 
 1. The keptn spec needs to be released
