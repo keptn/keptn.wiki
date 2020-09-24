@@ -10,6 +10,8 @@ Creating a new Keptn release consists of multiple steps.
 6. Keptn release and keptn-contrib releases need to be tested together
 7. Release it to public
 
+**Important**: Most steps in this process require at least **WRITE** access to the respective GitHub repositories (some of them even **ADMIN** access).
+
 
 ## Preparations
 
@@ -39,27 +41,41 @@ Creating a new Keptn release consists of multiple steps.
 
 ## Pre-Requesits
 
-### Step 1 - Release of keptn/spec
+### Step 1 - Release of keptn/spec [OPTIONAL]
 
-**Artifact:** GitHub Release `keptn/spec:x.x.x` (also referred as ``spec.keptn.sh/x.x.x``)
+**Artifact:** GitHub Release `keptn/spec:x.y.z` (also referred as ``spec.keptn.sh/x.y.z``)
 
-**Note**: [Spec repo](https://github.com/keptn/spec) has ongoing discussions within PRs and branches.
+**Assignee**: Firstname Lastname (Insert Github Handle here)
 
-- [ ] All release-related PRs/discussions are resolved and are merged into master
-- [ ] **Cleanup:** Inactive branches are deleted
-- [ ] Draft a new release https://github.com/keptn/spec/releases
-- [ ] GitHub Release/Tag on master branch with release notes
+**Repo**: https://github.com/keptn/spec
+
+**Note**: Not every Keptn release requires a new Keptn spec.
+
+- [ ] All release-related PRs/discussions are resolved and are merged into master (please check back with the Issue/PR owner)
+- [ ] **Cleanup (Requires ADMIN role):** Inactive branches are deleted
+- [ ] *Draft* a new release https://github.com/keptn/spec/releases with release notes (collect them from PR/discussion titles) on master branch
+- [ ] Ask for feedback (e.g., on Slack)
+- [ ] Pull the trigger and release the spec
 
 ---
 ### Step 2 - Release of keptn/examples
 
 **Artifact:** GitHub Release `keptn/examples:x.x.x`
 
-**Note**: Use the same version as for keptn/keptn.
+**Assignee**: Firstname Lastname (Insert Github Handle here)
 
-- [ ] All release-related feature/bugfix/hotfix branches are merged into master
-- [ ] **Cleanup:** Inactive branches are deleted
-- [ ] Update README.md with links to *Maintained Examples and Keptn Use cases* (not for beta releases)
+**Repo**: https://github.com/keptn/examples
+
+**Note**: Use the same version as for keptn/keptn (every Keptn release requires a new release of Keptn examples)
+
+- [ ] All release-related feature/bugfix/hotfix branches are merged into master (please check back with the PR owner)
+- [ ] **Cleanup (Requires ADMIN role):** Inactive branches are deleted
+- [ ] Created `release-x.x.x` branch: `git checkout -b release-x.x.x`
+- [ ] _on release-x.x.x branch:_ releasenotes_develop.md renamed to releasenotes_**Vx.x.x**.md
+- [ ] _on release-x.x.x branch:_ collect release-notes either based on GitHub Issues for this Release or via commit messages
+- [ ] _on release-x.x.x branch:_ Update README.md with links to *Maintained Examples and Keptn Use cases* (not for beta releases)
+- [ ] _on release-x.x.x branch:_ `git commit`
+- [ ] Create PR from release-x.x.x to master and ask for reviews
 - [ ] Released examples on [GitHub](https://github.com/keptn/examples/releases) based on release notes -> master branch tagged
 
 --- 
@@ -69,12 +85,12 @@ Creating a new Keptn release consists of multiple steps.
 
 **Note:** The `v` in the version, which can be used in GoLang using `go get github.com/keptn/kubernetes-utils@vx.x.x`
 
-- [ ] All feature/bugfix/hotfix branches are merged into master
-- [ ] Inactive branches are deleted
+- [ ] All release-related feature/bugfix/hotfix branches are merged into master (please check back with the PR owner)
+- [ ] **Cleanup (Requires ADMIN role):** Inactive branches are deleted
 - [ ] Created `release-x.x.x` branch: `git checkout -b release-x.x.x`
-- [ ] _on release-x.x.x branch:_ release notes are up-to-date
-- [ ] _on release-x.x.x branch:_ version bump
+- [ ] _on release-x.x.x branch:_ version bump (**Is this needed?**)
 - [ ] _on release-x.x.x branch:_ releasenotes_develop.md renamed to releasenotes_**Vx.x.x**.md
+- [ ] _on release-x.x.x branch:_ collect release-notes either based on GitHub Issues for this Release or via commit messages
 - [ ] _on release-x.x.x branch:_ `git commit`
 - [ ] Released kubernetes-utils on GitHub based on release notes (*Attention:*  the prefix **v** for the version name) -> release-x.x.x branch tagged
 - [ ] PR from release-x.x.x to master
@@ -87,10 +103,10 @@ Creating a new Keptn release consists of multiple steps.
 
 **Note:** The `v` in the version, which can be used in GoLang using `go get github.com/keptn/go-utils@vx.x.x`
 
-- [ ] All feature/bugfix/hotfix branches are merged into master
-- [ ] Inactive branches are deleted
+- [ ] All release-related feature/bugfix/hotfix branches are merged into master (please check back with the PR owner)
+- [ ] **Cleanup (Requires ADMIN role):** Inactive branches are deleted
 - [ ] Created `release-x.x.x` branch: `git checkout -b release-x.x.x`
-- [ ] _on release-x.x.x branch:_ release notes are up-to-date
+- [ ] _on release-x.x.x branch:_ release notes are up-to-date (collect release-notes either based on GitHub Issues for this Release or via commit messages)
 - [ ] _on release-x.x.x branch:_ version bump
 - [ ] _on release-x.x.x branch:_ releasenotes_develop.md renamed to releasenotes_**Vx.x.x**.md
 - [ ] _on release-x.x.x branch:_ `git commit`
