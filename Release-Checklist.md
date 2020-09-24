@@ -55,7 +55,10 @@ Creating a new Keptn release consists of multiple steps.
 - [ ] **Cleanup (Requires ADMIN role):** Inactive branches are deleted
 - [ ] *Draft* a new release https://github.com/keptn/spec/releases with release notes (collect them from PR/discussion titles) on master branch
 - [ ] Ask for feedback (e.g., on Slack)
-- [ ] Pull the trigger and release the spec
+- [ ] **ONLY FOR RELEASE MANAGER**: Release notes approved
+- [ ] If you're happy with everything, pull the trigger and release the spec
+- [ ] **ONLY FOR RELEASE MANAGER**: keptn/spec:x.y.z released on GitHub
+- [ ] Notify Developers on Slack that a new release has been created (**AUTOMATION WANTED**)
 
 ---
 ### Step 2 - Release of keptn/examples
@@ -71,17 +74,26 @@ Creating a new Keptn release consists of multiple steps.
 - [ ] All release-related feature/bugfix/hotfix branches are merged into master (please check back with the PR owner)
 - [ ] **Cleanup (Requires ADMIN role):** Inactive branches are deleted
 - [ ] Created `release-x.x.x` branch: `git checkout -b release-x.x.x`
-- [ ] _on release-x.x.x branch:_ releasenotes_develop.md renamed to releasenotes_**Vx.x.x**.md
-- [ ] _on release-x.x.x branch:_ collect release-notes either based on GitHub Issues for this Release or via commit messages
+- [ ] _on release-x.x.x branch:_ releasenotes_develop.md renamed to releasenotes_**Vx.x.x**.md (**AUTOMATION WANTED**)
+- [ ] _on release-x.x.x branch:_ collect release-notes either based on GitHub Issues for this Release or via commit messages (**AUTOMATION WANTED**)
 - [ ] _on release-x.x.x branch:_ Update README.md with links to *Maintained Examples and Keptn Use cases* (not for beta releases)
 - [ ] _on release-x.x.x branch:_ `git commit`
-- [ ] Create PR from release-x.x.x to master and ask for reviews
-- [ ] Released examples on [GitHub](https://github.com/keptn/examples/releases) based on release notes -> master branch tagged
+- [ ] Create PR from release-x.x.x to master and request reviews (review on release notes is mandatory)
+- [ ] **ONLY FOR RELEASE MANAGER**: Release notes approved
+- [ ] Once the PR is approved and merged into master, *draft* a new release https://github.com/keptn/examples/releases with the release notes on the `release-x.x.x` branch (**AUTOMATION WANTED**)
+- [ ] If you're happy with everything, pull the trigger and release the examples
+- [ ] **ONLY FOR RELEASE MANAGER**: keptn/examples:x.x.x released on GitHub
+- [ ] Notify Developers on Slack that a new release has been created (**AUTOMATION WANTED**)
+- [ ] Created new and empty release notes (releasenotes_develop.md) file on master branch
 
 --- 
 ### Step 3 - Release of Keptn kubernetes-utils
 
 **Artifact:** GitHub Release of `keptn/kubernetes-utils:vx.x.x` 
+
+**Assignee**: Firstname Lastname (Insert Github Handle here)
+
+**Repo**: https://github.com/keptn/kubernetes-utils
 
 **Note:** The `v` in the version, which can be used in GoLang using `go get github.com/keptn/kubernetes-utils@vx.x.x`
 
@@ -90,10 +102,14 @@ Creating a new Keptn release consists of multiple steps.
 - [ ] Created `release-x.x.x` branch: `git checkout -b release-x.x.x`
 - [ ] _on release-x.x.x branch:_ version bump (**Is this needed?**)
 - [ ] _on release-x.x.x branch:_ releasenotes_develop.md renamed to releasenotes_**Vx.x.x**.md
-- [ ] _on release-x.x.x branch:_ collect release-notes either based on GitHub Issues for this Release or via commit messages
+- [ ] _on release-x.x.x branch:_ collect release-notes either based on GitHub Issues for this Release or via commit messages (**AUTOMATION WANTED**)
 - [ ] _on release-x.x.x branch:_ `git commit`
-- [ ] Released kubernetes-utils on GitHub based on release notes (*Attention:*  the prefix **v** for the version name) -> release-x.x.x branch tagged
-- [ ] PR from release-x.x.x to master
+- [ ] Create PR from release-x.x.x to master and request reviews (review on release notes is mandatory)
+- [ ] **ONLY FOR RELEASE MANAGER**: Release notes approved
+- [ ] Once the PR is approved and merged into master, *draft* a new release https://github.com/keptn/kubernetes-utils/releases with the release notes on the `release-x.x.x` branch - please note the prefix `v` in the version name (**AUTOMATION WANTED**)
+- [ ] If you're happy with everything, pull the trigger and release the examples
+- [ ] **ONLY FOR RELEASE MANAGER**: keptn/kubernetes-utils:vx.x.x released on GitHub
+- [ ] Notify Developers on Slack that a new release has been created (**AUTOMATION WANTED**)
 - [ ] Created new and empty release notes (releasenotes_develop.md) file on master branch
 
 --- 
@@ -106,18 +122,22 @@ Creating a new Keptn release consists of multiple steps.
 - [ ] All release-related feature/bugfix/hotfix branches are merged into master (please check back with the PR owner)
 - [ ] **Cleanup (Requires ADMIN role):** Inactive branches are deleted
 - [ ] Created `release-x.x.x` branch: `git checkout -b release-x.x.x`
-- [ ] _on release-x.x.x branch:_ release notes are up-to-date (collect release-notes either based on GitHub Issues for this Release or via commit messages)
-- [ ] _on release-x.x.x branch:_ version bump
+- [ ] _on release-x.x.x branch:_ version bump (**Is this needed?**)
 - [ ] _on release-x.x.x branch:_ releasenotes_develop.md renamed to releasenotes_**Vx.x.x**.md
+- [ ] _on release-x.x.x branch:_ collect release-notes either based on GitHub Issues for this Release or via commit messages (**AUTOMATION WANTED**)
 - [ ] _on release-x.x.x branch:_ `git commit`
-- [ ] Released go-utils on GitHub based on release notes (*Attention:*  the prefix **v** for the version name) -> release-x.x.x branch tagged
-- [ ] PR from release-x.x.x to master
+- [ ] Create PR from release-x.x.x to master and request reviews (review on release notes is mandatory)
+- [ ] **ONLY FOR RELEASE MANAGER**: Release notes approved
+- [ ] Once the PR is approved and merged into master, *draft* a new release https://github.com/keptn/go-utils/releases with the release notes on the `release-x.x.x` branch - please note the prefix `v` in the version name (**AUTOMATION WANTED**)
+- [ ] If you're happy with everything, pull the trigger and release the examples
+- [ ] **ONLY FOR RELEASE MANAGER**: keptn/go-utils:vx.x.x released on GitHub
+- [ ] Notify Developers on Slack that a new release has been created (**AUTOMATION WANTED**)
 - [ ] Created new and empty release notes (releasenotes_develop.md) file on master branch
 
 
 ## Release of Keptn
 
-**WARNING/STOP/DANGERZONE**: Do not start with this section unless **all the above steps** have been completed successfully. There is no exception to this rule.
+**WARNING/STOP/DANGERZONE**: Do not start with this section unless **all the above steps** have been completed successfully.
 
 ---
 ### Step 5 - Release of keptn-contrib services
@@ -143,7 +163,7 @@ follow https://github.com/keptn/keptn/wiki/Keptn-Contrib-Release-Checklist Step 
 - [ ] Git submodule for *specification* directory in keptn release branch are updated (e.g., `cd specification && git fetch && git checkout a.b.c && cd .. && git add specification && git commit -m "updated spec to a.b.c" && git push`) 
    - **Note**: In case the `specification` directory in the keptn/keptn repo is empty, execute the following command **before**: `git submodule update --init`.
 - [ ] All feature/bugfix/hotfix branches are merged into master
-- [ ] Inactive branches are deleted
+- [ ] **Cleanup (Requires ADMIN role):** Inactive branches are deleted
 - [ ] Latest go-utils version is used (run: `go get github.com/keptn/go-utils@vx.x.x`) in all sub-folders that use it (see [this code snippet](https://github.com/keptn/go-utils/blob/247b98ef868c6234cf5cb5f852551c4746d472ea/.travis.yml#L56-L69) to use an example)
 - [ ] Latest kubernetes-utils version is used (run: `go get github.com/keptn/kubernetes-utils@vx.x.x`) in all sub-folders that use it: `api`, `cli`, `configuration-service`, `gatekeeper-service`, `helm-service`.
 - [ ] Keptn release notes are up-to-date and spec version is referenced in release notes 
@@ -288,7 +308,7 @@ Check on GCP Cloud Storage:
 Release Keptn
 - [ ] Keptn on GitHub released based on release notes
 - [ ] **release-x.x.x** branch tagged with **x.x.x**
-- [ ] Merge PR from **release-x.x.x** to **master** (**only if needed**)
+- [ ] Merge PR from **release-x.x.x** to **master** (**merge only if needed**)
 - [ ] Created new and empty release notes (releasenotes_develop.md) file on master branch
 
 ---
