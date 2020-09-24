@@ -1,11 +1,23 @@
-# Keptn x.x.x
+This document describes the process currently required on how to create a new Keptn release. If you have any questions, ideas, improvements, etc... for this process, please raise it via a [GitHub Issue](https://github.com/keptn/keptn/issues/new/choose).
+
+Creating a new Keptn release consists of multiple steps.
+
+1. The keptn spec needs to be released
+2. Keptn examples need to be released
+3. Keptn kubernetes-utils and go-utils need to be released
+4. (relevant) keptn-contrib and keptn-sandbox services need to be updated accordingly
+5. A hidden Keptn release is created (as in: not publicily announced)
+6. Keptn release and keptn-contrib releases need to be tested together
+7. Release it to public
+
 
 ## Preparations
 
 * Finish all stories, issues, etc. defined for the release
+* Call out a **FEATURE FREEZE**
 * Define a release manager (responsible for driving/leading the release process)
 * Ensure documentation has been prepared (e.g., keptn.sh/docs)
-* Each service has a README.md explaining the core functionality of the service
+* Each sub-folder in our mono-repo and every service that we offer has a README.md explaining the core functionality of the service, developer guidance (e.g., how to start developing), and config options
 * If not already defined, define the preferred version number (e.g., major release vs. minor release vs. patch release) for keptn/keptn and keptn/go-utils (e.g., keptn/go-utils:vx.x.x and keptn/keptn:x.x.x - we try to use the same major/minor version for keptn/keptn and keptn/go-utils)
 * Define the preferred version number for the Keptn spec (e.g., keptn/spec:a.b.c)
 * Set a release date
@@ -13,14 +25,20 @@
 * Define which keptn-contrib services should be part of this release (e.g., to ensure compatibility)
 * Pipeline on master branch of keptn/go-utils needs to be green 
 * Pipeline on master branch of keptn/keptn needs to be green (e.g., keptn/keptn:x.y.z)
+* Bugs first policy is strict - if a bug is found, it needs to be fixed.
+* If during testing a problem is found, it should be fixed with a Pull Request straight away. It is not required to create a new GitHub issue about it, but feel free to do so (especially if you can't fix it straight away, or if someone else should fix it). 
 * Notify https://github.com/keptn/tutorials owners about the upcoming release
 
-
-
-**Release Date: <= October XX th, 2020**
-**Release Manager: Firstname Lastname (Insert Github Handle here)**
-
 ---
+
+# Keptn x.x.x
+
+* **Link to milestone: [Milestone x.y.z](https://github.com/keptn/keptn/milestone/INSERTLINKTOMILESTONE)**
+* **Release Date: <= October XX th, 2020**
+* **Release Manager: Firstname Lastname (Insert Github Handle here)**
+
+## Pre-Requesits
+
 ### Step 1 - Release of keptn/spec
 
 **Artifact:** GitHub Release `keptn/spec:x.x.x` (also referred as ``spec.keptn.sh/x.x.x``)
@@ -28,7 +46,9 @@
 **Note**: [Spec repo](https://github.com/keptn/spec) has ongoing discussions within PRs and branches.
 
 - [ ] All release-related PRs/discussions are resolved and are merged into master
-- [ ] GitHub Release/Tag on master branch
+- [ ] **Cleanup:** Inactive branches are deleted
+- [ ] Draft a new release https://github.com/keptn/spec/releases
+- [ ] GitHub Release/Tag on master branch with release notes
 
 ---
 ### Step 2 - Release of keptn/examples
@@ -38,7 +58,7 @@
 **Note**: Use the same version as for keptn/keptn.
 
 - [ ] All release-related feature/bugfix/hotfix branches are merged into master
-- [ ] Inactive branches are deleted
+- [ ] **Cleanup:** Inactive branches are deleted
 - [ ] Update README.md with links to *Maintained Examples and Keptn Use cases* (not for beta releases)
 - [ ] Released examples on [GitHub](https://github.com/keptn/examples/releases) based on release notes -> master branch tagged
 
@@ -77,6 +97,11 @@
 - [ ] Released go-utils on GitHub based on release notes (*Attention:*  the prefix **v** for the version name) -> release-x.x.x branch tagged
 - [ ] PR from release-x.x.x to master
 - [ ] Created new and empty release notes (releasenotes_develop.md) file on master branch
+
+
+## Release of Keptn
+
+**WARNING/STOP/DANGERZONE**: Do not start with this section unless **all the above steps** have been completed successfully. There is no exception to this rule.
 
 ---
 ### Step 5 - Release of keptn-contrib services
