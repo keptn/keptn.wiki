@@ -306,8 +306,9 @@ Check on GCP Cloud Storage:
 - [ ] keptn-installer x.x.x
 
 Release Keptn
-- [ ] Keptn on GitHub released based on release notes
-- [ ] **release-x.x.x** branch tagged with **x.x.x**
+- [ ] Keptn on GitHub released based on release notes (**AUTOMATION WANTED**)
+- [ ] Make sure CLI binaries are added as assets to the release (**AUTOMATION WANTED**)
+- [ ] **release-x.x.x** branch tagged with **x.x.x** (**AUTOMATION WANTED**)
 - [ ] Merge PR from **release-x.x.x** to **master** (**merge only if needed**)
 - [ ] Created new and empty release notes (releasenotes_develop.md) file on master branch
 
@@ -315,7 +316,7 @@ Release Keptn
 ### Final steps
 - [ ] Update **Quick Start** on keptn.sh with newest release (**only for GA, not for alpha/beta releases**)
 - [ ] Update [get.keptn.sh repo](https://github.com/keptn/get.keptn.sh) (which auto-uploads to get.keptnsh S3 bucket with) newest release (**only for GA, not for alpha/beta releases**)
-- [ ] Add release notes to: https://keptn.sh/docs/news/release_announcements/
+- [ ] Add release notes to: https://keptn.sh/docs/news/release_announcements/ (**AUTOMATION WANTED**)
 - [ ] Release of keptn.sh
 - [ ] Send out Slack/Twitter notification
 - [ ] Send out Release-Email
