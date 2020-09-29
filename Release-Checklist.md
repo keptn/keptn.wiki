@@ -18,18 +18,18 @@ Creating a new Keptn release consists of multiple steps.
 ## Preparations
 
 * Finish all stories, issues, etc. defined for the release
-* Call out a **FEATURE FREEZE**
+* Call out a :snowflake: **FEATURE FREEZE** :snowflake:
 * Define a release manager (responsible for driving/leading the release process)
 * Ensure documentation has been prepared (e.g., keptn.sh/docs)
 * Each sub-folder in our mono-repo and every service that we offer has a README.md explaining the core functionality of the service, developer guidance (e.g., how to start developing), and config options
 * If not already defined, define the preferred version number (e.g., major release vs. minor release vs. patch release) for keptn/keptn and keptn/go-utils (e.g., keptn/go-utils:vx.x.x and keptn/keptn:x.x.x - we try to use the same major/minor version for keptn/keptn and keptn/go-utils)
 * Define the preferred version number for the Keptn spec (e.g., keptn/spec:a.b.c)
 * Set a release date
-* Create a new issue called "Release x.y.z" in keptn/keptn using this template
+* Create a new issue called **Release x.y.z** in keptn/keptn using this template
 * Define which keptn-contrib services should be part of this release (e.g., to ensure compatibility)
 * Pipeline on master branch of keptn/go-utils needs to be green 
 * Pipeline on master branch of keptn/keptn needs to be green (e.g., keptn/keptn:x.y.z)
-* Bugs first policy is strict - if a bug is found, it needs to be fixed.
+* Bugs :bug: first policy is strict - if a bug is found, it needs to be fixed.
 * If during testing a problem is found, it should be fixed with a Pull Request straight away. It is not required to create a new GitHub issue about it, but feel free to do so (especially if you can't fix it straight away, or if someone else should fix it). 
 * Notify https://github.com/keptn/tutorials owners about the upcoming release
 
