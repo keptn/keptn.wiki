@@ -39,15 +39,15 @@ Creating a new Keptn release consists of multiple steps.
 
 * **Link to milestone: [Milestone x.y.z](https://github.com/keptn/keptn/milestone/INSERTLINKTOMILESTONE)**
 * **Release Date: <= October XX th, 2020**
-* **Release Manager: Firstname Lastname (Insert Github Handle here)**
+* **Release Manager: Firstname Lastname (Insert GitHub Handle here)**
 
-## Pre-Requesits
+## Prerequisites
 
 ### Step 1 - Release of keptn/spec [OPTIONAL]
 
 **Artifact:** GitHub Release `keptn/spec:x.y.z` (also referred as ``spec.keptn.sh/x.y.z``)
 
-**Assignee**: Firstname Lastname (Insert Github Handle here)
+**Assignee**: Firstname Lastname (insert GitHub handle here)
 
 **Repo**: https://github.com/keptn/spec
 
@@ -67,7 +67,7 @@ Creating a new Keptn release consists of multiple steps.
 
 **Artifact:** GitHub Release `keptn/examples:x.x.x`
 
-**Assignee**: Firstname Lastname (Insert Github Handle here)
+**Assignee**: Firstname Lastname (insert GitHub handle here)
 
 **Repo**: https://github.com/keptn/examples
 
@@ -93,7 +93,7 @@ Creating a new Keptn release consists of multiple steps.
 
 **Artifact:** GitHub Release of `keptn/kubernetes-utils:vx.x.x` 
 
-**Assignee**: Firstname Lastname (Insert Github Handle here)
+**Assignee**: Firstname Lastname (insert GitHub handle here)
 
 **Repo**: https://github.com/keptn/kubernetes-utils
 
@@ -119,6 +119,10 @@ Creating a new Keptn release consists of multiple steps.
 
 **Artifact:** GitHub Release of `keptn/go-utils:vx.x.x` 
 
+**Assignee**: Firstname Lastname (insert GitHub handle here)
+
+**Repo**: https://github.com/keptn/go-utils
+
 **Note:** The `v` in the version, which can be used in GoLang using `go get github.com/keptn/go-utils@vx.x.x`
 
 - [ ] All release-related feature/bugfix/hotfix branches are merged into master (please check back with the PR owner)
@@ -139,7 +143,7 @@ Creating a new Keptn release consists of multiple steps.
 
 ## Release of Keptn
 
-**WARNING/STOP/DANGERZONE**: Do not start with this section unless **all the above steps** have been completed successfully.
+:warning: **WARNING/STOP/DANGERZONE**: Do not start with this section unless **all the above steps** have been completed successfully.
 
 ---
 ### Step 5 - Release of keptn-contrib services
