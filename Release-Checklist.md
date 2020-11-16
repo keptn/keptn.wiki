@@ -32,6 +32,7 @@ Creating a new Keptn release consists of multiple steps.
 * Bugs :bug: first policy is strict - if a bug is found, it needs to be fixed.
 * If during testing a problem is found, it should be fixed with a Pull Request straight away. It is not required to create a new GitHub issue about it, but feel free to do so (especially if you can't fix it straight away, or if someone else should fix it). 
 * Notify https://github.com/keptn/tutorials owners about the upcoming release
+* Once a **release manager** is defined, assign the issue to them
 
 ---
 
@@ -164,8 +165,9 @@ follow https://github.com/keptn/keptn/wiki/Keptn-Contrib-Release-Checklist Step 
 
 ---
 ### Step 6 - Release of Keptn
-- [ ] Upgrade command (`keptn upgrade`) ready (from last version to current one)
-- [ ] Upgrade docs available
+- [ ] `keptn upgrade` - verify if any changes/migrations/... in the CLI command are needed for this release
+- [ ] `keptn upgrade` - Create a PR at https://github.com/keptn/get.keptn.sh and modify [version.json](https://github.com/keptn/get.keptn.sh/blob/master/src/version.json) accordingly
+- [ ] Upgrade docs available in https://keptn.sh/docs/
 - [ ] Git submodule for *specification* directory in keptn release branch are updated (e.g., `cd specification && git fetch && git checkout a.b.c && cd .. && git add specification && git commit -m "updated spec to a.b.c" && git push`) 
    - **Note**: In case the `specification` directory in the keptn/keptn repo is empty, execute the following command **before**: `git submodule update --init`.
 - [ ] All feature/bugfix/hotfix branches are merged into master
@@ -183,7 +185,7 @@ follow https://github.com/keptn/keptn/wiki/Keptn-Contrib-Release-Checklist Step 
 - [ ] Changes pushed to release branch: `git push` > Travis built image > see [DockerHub](https://cloud.docker.com/u/keptn/repository/list) & see [GCP Cloud Storage](https://console.cloud.google.com/storage/browser/keptn-cli?project=sai-research)
 - [ ] Ask stakeholders to review the release notes (*Note:* Do not use a GitHub DRAFT Release, it does not allow editing from multiple parties at the same time and we will lose changes**)
 
-Check on DockerHub: 
+Check on DockerHub (**AUTOMATION WANTED**): 
 - [ ] api:x.x.x
 - [ ] bridge2:x.x.x
 - [ ] configuration-service:x.x.x
@@ -290,9 +292,10 @@ follow https://github.com/keptn/keptn/wiki/Keptn-Contrib-Release-Checklist Step 
 
 **Note**: Some steps are only for GA releases, not for alpha, beta, etc.
 - [ ] PR from release-x.x.x to master (**only if needed**)
+- [ ] `keptn upgrade` - merge the PR at https://github.com/keptn/get.keptn.sh [version.json](https://github.com/keptn/get.keptn.sh/blob/master/src/version.json)
 - [ ] Travis built image > see [DockerHub](https://cloud.docker.com/u/keptn/repository/list)
 
-Check on DockerHub: 
+Check on DockerHub (**AUTOMATION WANTED**): 
 - [ ] api:x.x.x
 - [ ] bridge2:x.x.x
 - [ ] configuration-service:x.x.x
@@ -321,7 +324,7 @@ Release Keptn
 ---
 ### Final steps
 - [ ] Update **Quick Start** on keptn.sh with newest release (**only for GA, not for alpha/beta releases**)
-- [ ] Update [get.keptn.sh repo](https://github.com/keptn/get.keptn.sh) (which auto-uploads to get.keptnsh S3 bucket with) newest release (**only for GA, not for alpha/beta releases**)
+- [ ] Update [get.keptn.sh repo](https://github.com/keptn/get.keptn.sh) (which auto-uploads to get.keptn.sh S3 bucket with) newest release (**only for GA, not for alpha/beta releases**)
 - [ ] Add release notes to: https://keptn.sh/docs/news/release_announcements/ (**AUTOMATION WANTED**)
 - [ ] Release of keptn.sh
 - [ ] Send out Slack/Twitter notification
