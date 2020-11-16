@@ -206,9 +206,8 @@ Check on GCP Cloud Storage:
 
 Notify certain users and stakeholders about the release, such that they can test it and ensure compatibility with their services/docs. Make sure to provide instructions on how to download the CLI and install Keptn. **Make sure to let them know that this might not the final release, rather that it is a release candidate.**
 
-- [ ] Notify https://github.com/keptn/tutorials CODEOWNERS
-- [ ] Notify https://github.com/keptn-contrib repo owners
-- [ ] Notify https://github.com/keptn-sandbox repo owners
+- [ ] Notify developers, keptn/tutorials CODEOWNERS, keptn-contrib and keptn-sandbox repo owners via Keptn Slack (e.g., keptn-integrations channel) about the upcoming release and provide a preview to the release notes
+
 
 ---
 ### Step 7 - Preparation phase
