@@ -17,13 +17,14 @@ Creating a new Keptn release consists of multiple steps.
 
 ## Preparations
 
+* Choose a semantic version for each release and verify it is semantic, e.g., using https://jubianchi.github.io/semver-check/#/version/0.1.2-alpha1
 * Finish all stories, issues, etc. defined for the release
 * Call out a :snowflake: **FEATURE FREEZE** :snowflake:
 * Define a release manager (responsible for driving/leading the release process)
 * Ensure documentation has been prepared (e.g., keptn.sh/docs)
 * Each sub-folder in our mono-repo and every service that we offer has a README.md explaining the core functionality of the service, developer guidance (e.g., how to start developing), and config options
 * If not already defined, define the preferred version number (e.g., major release vs. minor release vs. patch release) for keptn/keptn and keptn/go-utils (e.g., keptn/go-utils:vx.x.x and keptn/keptn:x.x.x - we try to use the same major/minor version for keptn/keptn and keptn/go-utils)
-* Define the preferred version number for the Keptn spec (e.g., keptn/spec:a.b.c)
+* Define the preferred version number for the Keptn spec (e.g., keptn/spec:a.b.c) and ensure it complies with semver
 * Set a release date
 * Create a new issue called **Release x.y.z** in keptn/keptn using this template
 * Define which keptn-contrib services should be part of this release (e.g., to ensure compatibility)
@@ -56,7 +57,7 @@ Creating a new Keptn release consists of multiple steps.
 
 - [ ] All release-related PRs/discussions are resolved and are merged into master (please check back with the Issue/PR owner)
 - [ ] **Cleanup (Requires ADMIN role):** Inactive branches are deleted
-- [ ] *Draft* a new release https://github.com/keptn/spec/releases with release notes (collect them from PR/discussion titles) on master branch
+- [ ] *Draft* a new release https://github.com/keptn/spec/releases with release notes (collect them from PR/discussion titles) on master branch - ensure semantic version is used in release
 - [ ] Ask for feedback (e.g., on Slack)
 - [ ] **ONLY FOR RELEASE MANAGER**: Release notes approved
 - [ ] If you're happy with everything, pull the trigger and release the spec
@@ -76,7 +77,7 @@ Creating a new Keptn release consists of multiple steps.
 
 - [ ] All release-related feature/bugfix/hotfix branches are merged into master (please check back with the PR owner)
 - [ ] **Cleanup (Requires ADMIN role):** Inactive branches are deleted
-- [ ] Created `release-x.x.x` branch: `git checkout -b release-x.x.x`
+- [ ] Created `release-x.x.x` branch: `git checkout -b release-x.x.x` - ensure semantic version is used
 - [ ] _on release-x.x.x branch:_ releasenotes_develop.md renamed to releasenotes_**Vx.x.x**.md (**AUTOMATION WANTED**)
 - [ ] _on release-x.x.x branch:_ collect release-notes either based on GitHub Issues for this Release or via commit messages (**AUTOMATION WANTED**)
 - [ ] _on release-x.x.x branch:_ Update README.md with links to *Maintained Examples and Keptn Use cases* (not for beta releases)
@@ -102,8 +103,7 @@ Creating a new Keptn release consists of multiple steps.
 
 - [ ] All release-related feature/bugfix/hotfix branches are merged into master (please check back with the PR owner)
 - [ ] **Cleanup (Requires ADMIN role):** Inactive branches are deleted
-- [ ] Created `release-x.x.x` branch: `git checkout -b release-x.x.x`
-- [ ] _on release-x.x.x branch:_ version bump (**Is this needed?**)
+- [ ] Created `release-x.x.x` branch: `git checkout -b release-x.x.x` - ensure semantic version is used
 - [ ] _on release-x.x.x branch:_ releasenotes_develop.md renamed to releasenotes_**Vx.x.x**.md
 - [ ] _on release-x.x.x branch:_ collect release-notes either based on GitHub Issues for this Release or via commit messages (**AUTOMATION WANTED**)
 - [ ] _on release-x.x.x branch:_ `git commit`
@@ -185,22 +185,7 @@ follow https://github.com/keptn/keptn/wiki/Keptn-Contrib-Release-Checklist Step 
 - [ ] Changes pushed to release branch: `git push` > Travis built image > see [DockerHub](https://cloud.docker.com/u/keptn/repository/list) & see [GCP Cloud Storage](https://console.cloud.google.com/storage/browser/keptn-cli?project=sai-research)
 - [ ] Ask stakeholders to review the release notes (*Note:* Do not use a GitHub DRAFT Release, it does not allow editing from multiple parties at the same time and we will lose changes**)
 
-Check on DockerHub (**AUTOMATION WANTED**): 
-- [ ] api:x.x.x
-- [ ] bridge2:x.x.x
-- [ ] configuration-service:x.x.x
-- [ ] distributor:x.x.x
-- [ ] eventbroker-go:x.x.x
-- [ ] gatekeeper-service:x.x.x
-- [ ] helm-service:x.x.x
-- [ ] jmeter-service:x.x.x
-- [ ] lighthouse-service:x.x.x
-- [ ] mongodb-datastore:x.x.x
-- [ ] openshift-route-service:x.x.x
-- [ ] shipyard-service:x.x.x
-- [ ] remediation-service:x.x.x
-
-Check on GCP Cloud Storage: 
+Check on GCP Cloud Storage (Attention: This is not automated anymore):
 - [ ] keptn-cli x.x.x
 - [ ] keptn-installer x.x.x
 
@@ -294,22 +279,7 @@ follow https://github.com/keptn/keptn/wiki/Keptn-Contrib-Release-Checklist Step 
 - [ ] `keptn upgrade` - merge the PR at https://github.com/keptn/get.keptn.sh [version.json](https://github.com/keptn/get.keptn.sh/blob/master/src/version.json)
 - [ ] Travis built image > see [DockerHub](https://cloud.docker.com/u/keptn/repository/list)
 
-Check on DockerHub (**AUTOMATION WANTED**): 
-- [ ] api:x.x.x
-- [ ] bridge2:x.x.x
-- [ ] configuration-service:x.x.x
-- [ ] distributor:x.x.x
-- [ ] eventbroker-go:x.x.x
-- [ ] gatekeeper-service:x.x.x
-- [ ] helm-service:x.x.x
-- [ ] jmeter-service:x.x.x
-- [ ] lighthouse-service:x.x.x
-- [ ] mongodb-datastore:x.x.x
-- [ ] openshift-route-service:x.x.x
-- [ ] remediation-service:x.x.x
-- [ ] shipyard-service:x.x.x
-
-Check on GCP Cloud Storage: 
+Check on GCP Cloud Storage (Attention: This is not automated anymore): 
 - [ ] keptn-cli x.x.x
 - [ ] keptn-installer x.x.x
 
