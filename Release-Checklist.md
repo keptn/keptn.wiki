@@ -147,7 +147,7 @@ Creating a new Keptn release consists of multiple steps.
 :warning: **WARNING/STOP/DANGERZONE**: Do not start with this section unless **all the above steps** have been completed successfully.
 
 ---
-### Step 5 - Release of keptn-contrib services
+### Step 5 - Create Release Branch for keptn-contrib services
 
 **Please update version tags of below services accordingly; use semantic versioning**
 
