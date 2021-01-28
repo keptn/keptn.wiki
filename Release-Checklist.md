@@ -78,7 +78,7 @@ Creating a new Keptn release consists of multiple steps.
 - [ ] *Draft* a new release $KEPTN_SPEC_VERSION https://github.com/keptn/spec/releases with release notes (collect them from PR/discussion titles) on master branch - again, ensure a semantic version is used!
 - [ ] Ask for feedback about release notes via Slack (link to the draft release can only be seen by users with write access to the repo)
 - [ ] If you're happy with everything and the release notes have been approved/accepted, pull the trigger and release the spec
-- [ ] Notify Developers on Slack that a new release of keptn/spec has been created and link it
+- [ ] Notify Developers on Slack that a new release of keptn/spec has been created and link it (**AUTOMATION WANTED**)
 
 ---
 ### Step 2 - Release of keptn/examples
@@ -223,10 +223,14 @@ Tests:
 - Install keptn cli and verify that it prints the correct version: `keptn version`
 - For keptn-contrib services: follow https://github.com/keptn/keptn/wiki/Keptn-Contrib-Release-Checklist Step 2
 - Pre-view of **keptn.sh/docs** > [ToDo: LINK]()
+
+**Note**: The following is partially covered by integration tests. For pre-releases it can be skipped.
+However, for GA releases the tests in this checklist need to be executed manually.
+
 - [ ] GCP - GKE - **Keptn core team**
   - [ ] installation: `keptn install`
-    - [ ] quality gates UC completed according to keptn.sh/docs with Dynatrace
-    - [ ] quality gates UC completed according to keptn.sh/docs with Prometheus
+    - [ ] quality gates UC completed according to tutorials.keptn.sh with Dynatrace
+    - [ ] quality gates UC completed according to tutorials.keptn.sh with Prometheus
   - [ ] Installation: `keptn install --use-case=continuous-delivery`
     - [ ] All tutorials completed with Dynatrace
         - [ ] Onboarding a Service
@@ -242,6 +246,11 @@ Tests:
   - [ ] Uninstall Keptn from cluster: `keptn uninstall`
   - [ ] Update https://keptn.sh/docs/x.x.x/operate/install/ based on used K8s version
 - [ ] Azure - AKS
+  - [ ] Installation: `keptn install --use-case=continuous-delivery`
+  - [ ] Ensure `keptn version` prints the correct version
+  - [ ] `keptn create project xyz`
+  - [ ] Ensure Keptn Bridge can be accessed and works
+  - [ ] Uninstall Keptn from cluster: `keptn uninstall`
   - [ ] Update https://keptn.sh/docs/x.x.x/operate/install/ based on used K8s version
 - [ ] AWS - EKS
   - [ ] All tutorials completed with Dynatrace
@@ -259,7 +268,12 @@ Tests:
       - [ ] Self-healing with Feature Flags
   - [ ] Update https://keptn.sh/docs/x.x.x/operate/install/ based on used OpenShift version
   - [ ] Update support matrix on keptn.sh/docs and release notes (key announcement + special thanks to Marc)
-- [ ] Kubernetes (e.g., Rancher)
+- [ ] Kubernetes (e.g., K3s, Rancher)
+  - [ ] Installation: `keptn install --use-case=continuous-delivery`
+  - [ ] Ensure `keptn version` prints the correct version
+  - [ ] `keptn create project xyz`
+  - [ ] Ensure Keptn Bridge can be accessed and works
+  - [ ] Uninstall Keptn from cluster: `keptn uninstall`
   - [ ] Update https://keptn.sh/docs/x.x.x/operate/install/ based on used K8s version
 
 ---
@@ -290,6 +304,7 @@ Check on GCP Cloud Storage (Attention: This is not automated anymore):
 
 Release Keptn
 - [ ] Publish the draft release for Keptn $KEPTN_VERSION on GitHub, select `release-$KEPTN_VERSION` as a target
+- [ ] Verify that installing Keptn CLI works via `curl -sL https://get.keptn.sh | KEPTN_VERSION=$KEPTN_VERSION bash` and execute `keptn version` to check the version number
 - [ ] Merge PR from **release-x.x.x** to **master** (**merge only if needed**)
 - [ ] Created new and empty release notes (releasenotes_develop.md) file on master branch
 
