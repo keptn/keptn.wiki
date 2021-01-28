@@ -1,148 +1,154 @@
-This document describes the process currently required on how to create a new Keptn release. If you have any questions, ideas, improvements, etc... for this process, please raise it via a [GitHub Issue](https://github.com/keptn/keptn/issues/new/choose).
+This document describes the process currently (status: Kept 0.8.0-alpha and newer) required on how to create a new Keptn release. If you have any questions, ideas, improvements, etc... for this process, please raise it via a [GitHub Issue](https://github.com/keptn/keptn/issues/new/choose).
 
 **AUTOMATION WANTED** - we want to automate this process as much as possible. If you want to help us, please get in touch with us via Slack!
 
 Creating a new Keptn release consists of multiple steps.
 
-1. The keptn spec needs to be released
-2. Keptn examples need to be released
-3. Keptn kubernetes-utils and go-utils need to be released
+1. An appropriate version of the keptn spec needs to linked to the release (might require a new release of keptn/spec)
+2. Keptn examples need to be released (same version as Keptn)
+3. Keptn kubernetes-utils and go-utils need to be released (same version as Keptn)
 4. (relevant) keptn-contrib and keptn-sandbox services need to be updated accordingly
-5. A hidden Keptn release is created (as in: not publicily announced)
-6. Keptn release and keptn-contrib releases need to be tested together
-7. Release it to public
+5. A release-branch is created on the Keptn repo, which triggers inofficial builds tagged with the release version (not publicily announced)
+6. Inofficial build and keptn-contrib/keptn-sandbox builds are tested according to [Keptn tutorials](https://tutorials.keptn.sh)
+7. If everything works, the build is made an official release
 
 **Important**: Most steps in this process require at least **WRITE** access to the respective GitHub repositories (some of them even **ADMIN** access).
 
 
 ## Preparations
 
-* Choose a semantic version for each release and verify it is semantic, e.g., using https://jubianchi.github.io/semver-check/#/version/0.1.2-alpha1
-* Finish all stories, issues, etc. defined for the release
-* Call out a :snowflake: **FEATURE FREEZE** :snowflake:
-* Define a release manager (responsible for driving/leading the release process)
-* Ensure documentation has been prepared (e.g., keptn.sh/docs)
-* Each sub-folder in our mono-repo and every service that we offer has a README.md explaining the core functionality of the service, developer guidance (e.g., how to start developing), and config options
-* If not already defined, define the preferred version number (e.g., major release vs. minor release vs. patch release) for keptn/keptn and keptn/go-utils (e.g., keptn/go-utils:vx.x.x and keptn/keptn:x.x.x - we try to use the same major/minor version for keptn/keptn and keptn/go-utils)
-* Define the preferred version number for the Keptn spec (e.g., keptn/spec:a.b.c) and ensure it complies with semver
-* Set a release date
-* Create a new issue called **Release x.y.z** in keptn/keptn using this template
-* Define which keptn-contrib services should be part of this release (e.g., to ensure compatibility)
-* Pipeline on master branch of keptn/go-utils needs to be green 
-* Pipeline on master branch of keptn/keptn needs to be green (e.g., keptn/keptn:x.y.z)
+### Select semantic versions
+
+* Choose a semantic version :bomb: for each release (Keptn, spec, keptn-contrib/keptn-sandbox services) and verify that it is semantic (using https://jubianchi.github.io/semver-check/#/version/0.1.2-alpha1 )
+  * for keptn/keptn, keptn/examples, keptn/go-utils, keptn/kubernetes-utils: $KEPTN_VERSION
+  * for keptn/spec (if needed): $KEPTN_SPEC_VERSION
+  * *Note*: For pre-releases, e.g., alpha/beta/rc versions, please make sure to carry the same pre-release suffix for the above repositories
+  * Optional: Define versions for keptn-contrib/keptn-sandbox services, if needed
+* Replace every occurance of `$KEPTN_VERSION` within this checklist with the actual version
+* Replace every occurance of `$KEPTN_SPEC_VERSION` within this checklist with the actual version
+
+### GitHub Issues, Milestone, etc...
+
+* Create a new issue called **Release $KEPTN_VERSION** in keptn/keptn using this template
+* :hourglass: Set a release date in the future (e.g., 3 weeks from now)
+* :wrench: Finish all stories, issues, etc. defined for the release/milestone
+* :+1: **Define a release manager :thinking: (responsible for driving/leading the release process)** and assign the Release issue to them
+
+### Final steps
+
+* Call out a :snowflake: **FEATURE FREEZE** :snowflake: via Slack
+* Ensure documentation :notebook_with_decorative_cover: has been prepared (https.//keptn.sh/docs, https://github.com/keptn/keptn.github.io)
+* Ensure relevant changes to tutorials :triangular_ruler: have been prepared (https://tutorials.keptn.sh / https://github.com/keptn/tutorials)
+* Notify stakeholders (owners of tutorials, keptn-contrib/keptn-sandbox services, integrations, etc...) via Slack and other channels about the upcoming release
+
+**Please keep in mind**
+* Pipeline needs to be green :heavy_check_mark: and tests need to be successful (Exception: pre-releases, e.g., alpha, beta, rc).
 * Bugs :bug: first policy is strict - if a bug is found, it needs to be fixed.
-* If during testing a problem is found, it should be fixed with a Pull Request straight away. It is not required to create a new GitHub issue about it, but feel free to do so (especially if you can't fix it straight away, or if someone else should fix it). 
-* Notify https://github.com/keptn/tutorials owners about the upcoming release
-* Once a **release manager** is defined, assign the issue to them
+* If during testing a problem is found, it should be fixed with a Pull Request straight away :muscle:. It is not required to create a new GitHub issue about it, but feel free to do so (especially if you can't fix it yourself or a discussion is required). 
+* Some parts of this release issue contain the word **TODO** with a task behind it, e.g., **TODO: Insert link**
+
+**Feel free to delete everything above the following line when creating the GH release issue**
 
 ---
 
-# Keptn x.x.x
+# Keptn $KEPTN_VERSION
 
-* **Link to milestone: [Milestone x.y.z](https://github.com/keptn/keptn/milestone/INSERTLINKTOMILESTONE)**
-* **Release Date: <= October XX th, 2020**
-* **Release Manager: Firstname Lastname (Insert GitHub Handle here)**
+* **Link to milestone(s): [Milestone $KEPTN_VERSION](https://github.com/keptn/keptn/milestone/INSERTLINKTOMILESTONE)** (**TODO: Insert link to milestone**)
+* **Release Date: <= Month XX th, 2021** (**TODO: Specify release date**)
+* **Release Manager: Firstname Lastname (Insert GitHub Handle here)** (**TODO: Specify a release manager**)
 
 ## Prerequisites
 
 ### Step 1 - Release of keptn/spec [OPTIONAL]
 
-**Artifact:** GitHub Release `keptn/spec:x.y.z` (also referred as ``spec.keptn.sh/x.y.z``)
+**In case no new keptn/spec is released:**
+- [ ] This version of Keptn does not require a new version of keptn/spec. 
 
-**Assignee**: Firstname Lastname (insert GitHub handle here)
+**else:**
 
-**Repo**: https://github.com/keptn/spec
+* **Artifact:** GitHub Release `keptn/spec:$KEPTN_SPEC_VERSION` (also referred as ``spec.keptn.sh/$KEPTN_SPEC_VERSION``)
+* **Assignee**: Firstname Lastname (insert GitHub handle here) (**TODO: Assign this step to someone**)
+* **Repo**: https://github.com/keptn/spec
+* **Note**: Not every Keptn release requires a new Keptn spec.
 
-**Note**: Not every Keptn release requires a new Keptn spec.
-
+**Tasks:**
 - [ ] All release-related PRs/discussions are resolved and are merged into master (please check back with the Issue/PR owner)
+- [ ] keptn/go-utils is in sync with spec/cloudevents (e.g., using `keptn generate cloud-events`)
 - [ ] **Cleanup (Requires ADMIN role):** Inactive branches are deleted
-- [ ] *Draft* a new release https://github.com/keptn/spec/releases with release notes (collect them from PR/discussion titles) on master branch - ensure semantic version is used in release
-- [ ] Ask for feedback (e.g., on Slack)
-- [ ] **ONLY FOR RELEASE MANAGER**: Release notes approved
-- [ ] If you're happy with everything, pull the trigger and release the spec
-- [ ] **ONLY FOR RELEASE MANAGER**: keptn/spec:x.y.z released on GitHub
-- [ ] Notify Developers on Slack that a new release has been created (**AUTOMATION WANTED**)
+- [ ] *Draft* a new release $KEPTN_SPEC_VERSION https://github.com/keptn/spec/releases with release notes (collect them from PR/discussion titles) on master branch - again, ensure a semantic version is used!
+- [ ] Ask for feedback about release notes via Slack (link to the draft release can only be seen by users with write access to the repo)
+- [ ] If you're happy with everything and the release notes have been approved/accepted, pull the trigger and release the spec
+- [ ] Notify Developers on Slack that a new release of keptn/spec has been created and link it
 
 ---
 ### Step 2 - Release of keptn/examples
 
-**Artifact:** GitHub Release `keptn/examples:x.x.x`
-
-**Assignee**: Firstname Lastname (insert GitHub handle here)
-
-**Repo**: https://github.com/keptn/examples
-
-**Note**: Use the same version as for keptn/keptn (every Keptn release requires a new release of Keptn examples)
+* **Artifact:** GitHub Release `keptn/examples:$KEPTN_VERSION`
+* **Assignee**: Firstname Lastname (insert GitHub handle here) (**TODO: Assign this step to someone**)
+* **Repo**: https://github.com/keptn/examples
+* **Note**: Use the same version as for keptn/keptn (every Keptn release requires a new release of Keptn examples)
 
 - [ ] All release-related feature/bugfix/hotfix branches are merged into master (please check back with the PR owner)
 - [ ] **Cleanup (Requires ADMIN role):** Inactive branches are deleted
-- [ ] Created `release-x.x.x` branch: `git checkout -b release-x.x.x` - ensure semantic version is used
-- [ ] _on release-x.x.x branch:_ releasenotes_develop.md renamed to releasenotes_**Vx.x.x**.md (**AUTOMATION WANTED**)
-- [ ] _on release-x.x.x branch:_ collect release-notes either based on GitHub Issues for this Release or via commit messages (**AUTOMATION WANTED**)
-- [ ] _on release-x.x.x branch:_ Update README.md with links to *Maintained Examples and Keptn Use cases* (not for beta releases)
-- [ ] _on release-x.x.x branch:_ `git commit`
-- [ ] Create PR from release-x.x.x to master and request reviews (review on release notes is mandatory)
-- [ ] **ONLY FOR RELEASE MANAGER**: Release notes approved
-- [ ] Once the PR is approved and merged into master, *draft* a new release https://github.com/keptn/examples/releases with the release notes on the `release-x.x.x` branch (**AUTOMATION WANTED**)
+- [ ] Created `release-$KEPTN_VERSION` branch: `git checkout -b release-$KEPTN_VERSION` - ensure semantic version is used
+- [ ] _on release-$KEPTN_VERSION branch:_ releasenotes_develop.md renamed to releasenotes_**V$KEPTN_VERSION**.md (**AUTOMATION WANTED**)
+- [ ] _on release-$KEPTN_VERSION branch:_ collect release-notes either based on GitHub Issues for this Release or via commit messages (**AUTOMATION WANTED**)
+- [ ] _on release-$KEPTN_VERSION branch:_ Update README.md with links to *Maintained Examples and Keptn Use cases* (not necessary for pre-releases)
+- [ ] _on release-$KEPTN_VERSION branch:_ Don't forget: `git commit`, `git push [-u origin release-$KEPTN_VERSION]`
+- [ ] Create PR from release-$KEPTN_VERSION to master and request reviews (review of release notes is mandatory)
+- [ ] If the PR is mergeable and approved, get it merged into master (**don't squash merge**) 
+- [ ] *Draft* a new release https://github.com/keptn/examples/releases with the release notes on the `release-$KEPTN_VERSION` branch (not on **master**) (**AUTOMATION WANTED**)
 - [ ] If you're happy with everything, pull the trigger and release the examples
-- [ ] **ONLY FOR RELEASE MANAGER**: keptn/examples:x.x.x released on GitHub
 - [ ] Notify Developers on Slack that a new release has been created (**AUTOMATION WANTED**)
 - [ ] Created new and empty release notes (releasenotes_develop.md) file on master branch
 
 --- 
 ### Step 3 - Release of Keptn kubernetes-utils
 
-**Artifact:** GitHub Release of `keptn/kubernetes-utils:vx.x.x` 
-
-**Assignee**: Firstname Lastname (insert GitHub handle here)
-
-**Repo**: https://github.com/keptn/kubernetes-utils
-
-**Note:** The `v` in the version, which can be used in GoLang using `go get github.com/keptn/kubernetes-utils@vx.x.x`
+* **Artifact:** GitHub Release of `keptn/kubernetes-utils:v$KEPTN_VERSION` 
+* **Assignee**: Firstname Lastname (insert GitHub handle here) (**TODO: Assign this step to someone**)
+* **Repo**: https://github.com/keptn/kubernetes-utils
+* **Note:** The `v` in the version, which can be used in GoLang using `go get github.com/keptn/kubernetes-utils@v$KEPTN_VERSION`
 
 - [ ] All release-related feature/bugfix/hotfix branches are merged into master (please check back with the PR owner)
 - [ ] **Cleanup (Requires ADMIN role):** Inactive branches are deleted
-- [ ] Created `release-x.x.x` branch: `git checkout -b release-x.x.x` - ensure semantic version is used
-- [ ] _on release-x.x.x branch:_ releasenotes_develop.md renamed to releasenotes_**Vx.x.x**.md
-- [ ] _on release-x.x.x branch:_ collect release-notes either based on GitHub Issues for this Release or via commit messages (**AUTOMATION WANTED**)
-- [ ] _on release-x.x.x branch:_ `git commit`
-- [ ] Create PR from release-x.x.x to master and request reviews (review on release notes is mandatory)
-- [ ] **ONLY FOR RELEASE MANAGER**: Release notes approved
-- [ ] Once the PR is approved and merged into master, *draft* a new release https://github.com/keptn/kubernetes-utils/releases with the release notes on the `release-x.x.x` branch - please note the prefix `v` in the version name (**AUTOMATION WANTED**)
-- [ ] If you're happy with everything, pull the trigger and release the examples
-- [ ] **ONLY FOR RELEASE MANAGER**: keptn/kubernetes-utils:vx.x.x released on GitHub
+- [ ] Created `release-$KEPTN_VERSION` branch: `git checkout -b release-$KEPTN_VERSION` - ensure semantic version is used
+- [ ] _on release-$KEPTN_VERSION branch:_ releasenotes_develop.md renamed to releasenotes_**V$KEPTN_VERSION**.md
+- [ ] _on release-$KEPTN_VERSION branch:_ collect release-notes either based on GitHub Issues for this Release or via commit messages (**AUTOMATION WANTED**)
+- [ ] _on release-$KEPTN_VERSION branch:_ Don't forget: `git commit`, `git push [-u origin release-$KEPTN_VERSION]`
+- [ ] Create PR from release-$KEPTN_VERSION to master and request reviews (review of release notes is mandatory)
+- [ ] If the PR is mergeable and approved, get it merged into master (**don't squash merge**) 
+- [ ] *Draft* a new release https://github.com/keptn/kubernetes-utils/releases with the release notes on the `release-$KEPTN_VERSION` branch (not on **master**) - please note the prefix `v` in the version name (**AUTOMATION WANTED**)
+- [ ] If you're happy with everything, pull the trigger and release keptn/kubernetes-utils
 - [ ] Notify Developers on Slack that a new release has been created (**AUTOMATION WANTED**)
 - [ ] Created new and empty release notes (releasenotes_develop.md) file on master branch
 
 --- 
 ### Step 4 - Release of Keptn go-utils
 
-**Artifact:** GitHub Release of `keptn/go-utils:vx.x.x` 
-
-**Assignee**: Firstname Lastname (insert GitHub handle here)
-
-**Repo**: https://github.com/keptn/go-utils
-
-**Note:** The `v` in the version, which can be used in GoLang using `go get github.com/keptn/go-utils@vx.x.x`
+* **Artifact:** GitHub Release of `keptn/go-utils:v$KEPTN_VERSION` 
+* **Assignee**: Firstname Lastname (insert GitHub handle here) (**TODO: Assign this step to someone**)
+* **Repo**: https://github.com/keptn/go-utils
+* **Note:** The `v` in the version, which can be used in GoLang using `go get github.com/keptn/go-utils@v$KEPTN_VERSION`
 
 - [ ] All release-related feature/bugfix/hotfix branches are merged into master (please check back with the PR owner)
 - [ ] **Cleanup (Requires ADMIN role):** Inactive branches are deleted
-- [ ] Created `release-x.x.x` branch: `git checkout -b release-x.x.x`
-- [ ] _on release-x.x.x branch:_ version bump (**Is this needed?**)
-- [ ] _on release-x.x.x branch:_ releasenotes_develop.md renamed to releasenotes_**Vx.x.x**.md
-- [ ] _on release-x.x.x branch:_ collect release-notes either based on GitHub Issues for this Release or via commit messages (**AUTOMATION WANTED**)
-- [ ] _on release-x.x.x branch:_ `git commit`
-- [ ] Create PR from release-x.x.x to master and request reviews (review on release notes is mandatory)
-- [ ] **ONLY FOR RELEASE MANAGER**: Release notes approved
-- [ ] Once the PR is approved and merged into master, *draft* a new release https://github.com/keptn/go-utils/releases with the release notes on the `release-x.x.x` branch - please note the prefix `v` in the version name (**AUTOMATION WANTED**)
-- [ ] If you're happy with everything, pull the trigger and release the examples
-- [ ] **ONLY FOR RELEASE MANAGER**: keptn/go-utils:vx.x.x released on GitHub
+- [ ] Created `release-$KEPTN_VERSION` branch: `git checkout -b release-$KEPTN_VERSION`
+- [ ] _on release-$KEPTN_VERSION branch:_ version bump (**Is this needed?**)
+- [ ] _on release-$KEPTN_VERSION branch:_ releasenotes_develop.md renamed to releasenotes_**V$KEPTN_VERSION**.md
+- [ ] _on release-$KEPTN_VERSION branch:_ collect release-notes either based on GitHub Issues for this Release or via commit messages (**AUTOMATION WANTED**)
+
+- [ ] _on release-$KEPTN_VERSION branch:_ Don't forget: `git commit`, `git push [-u origin release-$KEPTN_VERSION]`
+- [ ] Create PR from release-$KEPTN_VERSION to master and request reviews (review of release notes is mandatory)
+- [ ] If the PR is mergeable and approved, get it merged into master (**don't squash merge**) 
+- [ ] *Draft* a new release https://github.com/keptn/go-utils/releases with the release notes on the `release-$KEPTN_VERSION` branch (not on **master**) - please note the prefix `v` in the version name (**AUTOMATION WANTED**)
+- [ ] If you're happy with everything, pull the trigger and release keptn/kubernetes-utils
 - [ ] Notify Developers on Slack that a new release has been created (**AUTOMATION WANTED**)
 - [ ] Created new and empty release notes (releasenotes_develop.md) file on master branch
 
+---
 
-## Release of Keptn
+## Prepare release of associated services
 
 :warning: **WARNING/STOP/DANGERZONE**: Do not start with this section unless **all the above steps** have been completed successfully.
 
@@ -163,45 +169,45 @@ Creating a new Keptn release consists of multiple steps.
 
 follow https://github.com/keptn/keptn/wiki/Keptn-Contrib-Release-Checklist Step 1
 
+
+## Prepare Release of Keptn
+
 ---
 ### Step 6 - Release of Keptn
 - [ ] `keptn upgrade` - verify if any changes/migrations/... in the CLI command are needed for this release
 - [ ] `keptn upgrade` - Create a PR at https://github.com/keptn/get.keptn.sh and modify [version.json](https://github.com/keptn/get.keptn.sh/blob/master/src/version.json) accordingly
 - [ ] Upgrade docs available in https://keptn.sh/docs/
-- [ ] Git submodule for *specification* directory in keptn release branch are updated (e.g., `cd specification && git fetch && git checkout a.b.c && cd .. && git add specification && git commit -m "updated spec to a.b.c" && git push`) 
-   - **Note**: In case the `specification` directory in the keptn/keptn repo is empty, execute the following command **before**: `git submodule update --init`.
-- [ ] All feature/bugfix/hotfix branches are merged into master
+- [ ] Git submodule for *specification* directory in keptn release branch are updated (e.g., `cd specification && git fetch && git checkout $KEPTN_SPEC_VERSION && cd .. && git add specification && git commit -m "updated spec to $KEPTN_SPEC_VERSION" && git push`) 
+   - **Note**: In case the `specification` directory in the keptn/keptn repo is empty, execute the following command **first**: `git submodule update --init`.
+- [ ] All relevant feature/bugfix/hotfix branches are merged into master
 - [ ] **Cleanup (Requires ADMIN role):** Inactive branches are deleted
-- [ ] Latest go-utils version is used (run: `go get github.com/keptn/go-utils@vx.x.x`) in all sub-folders that use it (see [this code snippet](https://github.com/keptn/go-utils/blob/247b98ef868c6234cf5cb5f852551c4746d472ea/.travis.yml#L56-L69) to use an example)
-- [ ] Latest kubernetes-utils version is used (run: `go get github.com/keptn/kubernetes-utils@vx.x.x`) in all sub-folders that use it: `api`, `cli`, `configuration-service`, `gatekeeper-service`, `helm-service`.
+- [ ] Latest go-utils version is used (run: `go get github.com/keptn/go-utils@v$KEPTN_VERSION`) in all sub-folders that use it (see [this code snippet](https://github.com/keptn/go-utils/blob/247b98ef868c6234cf5cb5f852551c4746d472ea/.travis.yml#L56-L69) to use an example)
+- [ ] Latest kubernetes-utils version is used (run: `go get github.com/keptn/kubernetes-utils@v$KEPTN_VERSION`) in all sub-folders that use it: `api`, `cli`, `configuration-service`, `gatekeeper-service`, `helm-service`.
 - [ ] Keptn release notes are up-to-date and spec version is referenced in release notes 
-- [ ] releasenotes_develop.md renamed to releasenotes_**Vx.x.x**.md
-- [ ] Created `release-x.x.x` branch: `git checkout -b release-x.x.x`
-- [ ] _on release-x.x.x branch:_ Set release version in: `installer/manifests/keptn/Chart.yaml` 
-- [ ] _on release-x.x.x branch:_ Set release version in: `installer/manifests/keptn/charts/continuous-delivery/Chart.yaml` 
-- [ ] _on release-x.x.x branch:_ Set release version in: `installer/manifests/keptn/charts/continuous-delivery/charts/openshift/Chart.yaml` 
-- [ ] _on release-x.x.x branch:_ Set release version in: `installer/manifests/keptn/charts/control-plane/Chart.yaml` 
-- [ ] _on release-x.x.x branch:_ Set release version in: `installer/manifests/keptn/charts/control-plane/charts/mongodb/Chart.yaml` 
-- [ ] Changes pushed to release branch: `git push` > Travis built image > see [DockerHub](https://cloud.docker.com/u/keptn/repository/list) & see [GCP Cloud Storage](https://console.cloud.google.com/storage/browser/keptn-cli?project=sai-research)
+- [ ] releasenotes_develop.md renamed to releasenotes_**V$KEPTN_VERSION**.md
+- [ ] Created `release-$KEPTN_VERSION` branch: `git checkout -b release-$KEPTN_VERSION`
 - [ ] Ask stakeholders to review the release notes (*Note:* Do not use a GitHub DRAFT Release, it does not allow editing from multiple parties at the same time and we will lose changes**)
+- [ ] Check [GH Workflow CI for release branch](https://github.com/keptn/keptn/actions?query=workflow%3ACI+branch%3Arelease-$KEPTN_VERSION)
+- [ ] Check [GH Workflow Integration Test for release branch](https://github.com/keptn/keptn/actions?query=workflow%3A%22Integration+Tests%22+branch%3Arelease-$KEPTN_VERSION)
+- [ ] Check for a draft release with the correct version https://github.com/keptn/keptn/releases (**DO NOT RELEASE IT YET**)
+- [ ] Draft release contains CLI binaries for Linux, Windows and MacOS
+- [ ] Draft release contains Keptn installer helm chart
 
-Check on GCP Cloud Storage (Attention: This is not automated anymore):
-- [ ] keptn-cli x.x.x
-- [ ] keptn-installer x.x.x
+Check on GCP Cloud Storage (Attention: This is not automated at the moment):
+- [ ] keptn-installer $KEPTN_VERSION (also index file needs to be updated)
 
 Notify certain users and stakeholders about the release, such that they can test it and ensure compatibility with their services/docs. Make sure to provide instructions on how to download the CLI and install Keptn. **Make sure to let them know that this might not the final release, rather that it is a release candidate.**
 
 - [ ] Notify developers, keptn/tutorials CODEOWNERS, keptn-contrib and keptn-sandbox repo owners via Keptn Slack (e.g., keptn-integrations channel) about the upcoming release and provide a preview to the release notes
 
-
 ---
-### Step 7 - Preparation phase
+### Step 7 - Final Preparation phase
 
 - [ ] keptn-sockshop/carts released 
 - [ ] keptn.sh/docs/integrations/ is up-to-date
-- [ ] keptn CLI command docu generated and updated on keptn.sh/docs/x.x.x/reference/cli/commands/
+- [ ] keptn CLI command docu generated and updated on keptn.sh/docs/x.x.x/reference/cli/commands/ (**TODO: Update link to docs**)
 - [ ] keptn.sh/docs/ is up-to-date
-- [ ] tutorials.keptn.sh: update of tutorials in this branch: xyz
+- [ ] tutorials.keptn.sh: update of tutorials in this branch/PR: xyz (**TODO: Add link to PR/branch**)
 
 ---
 ### Step 8 - Test phase
@@ -213,8 +219,8 @@ Upgrader:
 - [ ] Upgrade command tested for quality-gates/control-plane installation (OpenShift 3.11 or MiniShift)
 
 Tests:
-- Download of **keptn CLI x.x.x** > [ToDo: LINK to CLI]()
-- Install keptn cli and execute: `keptn version`
+- Download of **keptn CLI $KEPTN_VERSION** > [ToDo: LINK to CLI]()
+- Install keptn cli and verify that it prints the correct version: `keptn version`
 - For keptn-contrib services: follow https://github.com/keptn/keptn/wiki/Keptn-Contrib-Release-Checklist Step 2
 - Pre-view of **keptn.sh/docs** > [ToDo: LINK]()
 - [ ] GCP - GKE - **Keptn core team**
@@ -275,27 +281,24 @@ follow https://github.com/keptn/keptn/wiki/Keptn-Contrib-Release-Checklist Step 
 ### Step 10 - Official release of Keptn
 
 **Note**: Some steps are only for GA releases, not for alpha, beta, etc.
-- [ ] PR from release-x.x.x to master (**only if needed**)
-- [ ] `keptn upgrade` - merge the PR at https://github.com/keptn/get.keptn.sh [version.json](https://github.com/keptn/get.keptn.sh/blob/master/src/version.json)
-- [ ] Travis built image > see [DockerHub](https://cloud.docker.com/u/keptn/repository/list)
+- [ ] PR from release-$KEPTN_VERSION to master (**only if needed**)
+- [ ] Merge the PR at https://github.com/keptn/get.keptn.sh [version.json](https://github.com/keptn/get.keptn.sh/blob/master/src/version.json)
 
 Check on GCP Cloud Storage (Attention: This is not automated anymore): 
 - [ ] keptn-cli x.x.x
 - [ ] keptn-installer x.x.x
 
 Release Keptn
-- [ ] Keptn on GitHub released based on release notes (**AUTOMATION WANTED**)
-- [ ] Make sure CLI binaries are added as assets to the release (**AUTOMATION WANTED**)
-- [ ] **release-x.x.x** branch tagged with **x.x.x** (**AUTOMATION WANTED**)
+- [ ] Publish the draft release for Keptn $KEPTN_VERSION on GitHub, select `release-$KEPTN_VERSION` as a target
 - [ ] Merge PR from **release-x.x.x** to **master** (**merge only if needed**)
 - [ ] Created new and empty release notes (releasenotes_develop.md) file on master branch
 
 ---
 ### Final steps
-- [ ] Update **Quick Start** on keptn.sh with newest release (**only for GA, not for alpha/beta releases**)
+- [ ] Update **Quick Start** on keptn.sh with newest release (**only for GA, not for pre-releases**)
 - [ ] Update [get.keptn.sh repo](https://github.com/keptn/get.keptn.sh) (which auto-uploads to get.keptn.sh S3 bucket with) newest release (**only for GA, not for alpha/beta releases**)
-- [ ] Add release notes to: https://keptn.sh/docs/news/release_announcements/ (**AUTOMATION WANTED**)
-- [ ] Release of keptn.sh
-- [ ] Send out Slack/Twitter notification
+- [ ] Add release notes to: https://keptn.sh/docs/news/release_announcements/ (**only for GA, not for pre-releases; AUTOMATION WANTED**)
+- [ ] Send out Slack notification
+- [ ] Send out Twitter notification
 - [ ] Send out Release-Email
 - [ ] Make sure any (relevant) changes to the release checklist are also saved in the [wiki](https://github.com/keptn/keptn/wiki/Release-Checklist)
