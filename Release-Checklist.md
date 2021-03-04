@@ -192,6 +192,7 @@ follow https://github.com/keptn/keptn/wiki/Keptn-Contrib-Release-Checklist Step 
 - [ ] Check for a draft release with the correct version https://github.com/keptn/keptn/releases (**DO NOT RELEASE IT YET**)
 - [ ] Draft release contains CLI binaries for Linux, Windows and MacOS
 - [ ] Draft release contains Keptn installer helm chart
+- [ ] Draft release contains Helm Charts for jmeter-service and helm-service
 - [ ] Create a *draft* PR from release-$KEPTN_VERSION to master (automated using "Create Release Branch Workflow")
 
 Check on GCP Cloud Storage (Attention: This is not automated at the moment):
