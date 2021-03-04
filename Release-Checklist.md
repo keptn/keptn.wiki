@@ -183,9 +183,10 @@ follow https://github.com/keptn/keptn/wiki/Keptn-Contrib-Release-Checklist Step 
 - [ ] **Cleanup (Requires ADMIN role):** Inactive branches are deleted
 - [ ] Latest go-utils version is used (run: `go get github.com/keptn/go-utils@v$KEPTN_VERSION`) in all sub-folders that use it (see [this code snippet](https://github.com/keptn/go-utils/blob/247b98ef868c6234cf5cb5f852551c4746d472ea/.travis.yml#L56-L69) to use an example)
 - [ ] Latest kubernetes-utils version is used (run: `go get github.com/keptn/kubernetes-utils@v$KEPTN_VERSION`) in all sub-folders that use it: `api`, `cli`, `configuration-service`, `gatekeeper-service`, `helm-service`.
-- [ ] Keptn release notes are up-to-date and spec version is referenced in release notes 
-- [ ] releasenotes_develop.md renamed to releasenotes_**V$KEPTN_VERSION**.md (automated using "Create Release Branch Workflow")
-- [ ] Created `release-$KEPTN_VERSION` branch: `git checkout -b release-$KEPTN_VERSION` (automated using "Create Release Branch Workflow")
+- [ ] Keptn release notes are up-to-date in `releasenotes/develop.md` and spec version is referenced in release notes 
+
+- [ ] Use [Create Release Branch Workflow](https://github.com/keptn/keptn/actions/workflows/create_release_branch.yml) Workflow
+- [ ] Verify `release-$KEPTN_VERSION` and a PR have been created (automated using "Create Release Branch Workflow")
 - [ ] Ask stakeholders to review the release notes (*Note:* Do not use a GitHub DRAFT Release, it does not allow editing from multiple parties at the same time and we will lose changes**)
 - [ ] Check [GH Workflow CI for release branch](https://github.com/keptn/keptn/actions?query=workflow%3ACI+branch%3Arelease-$KEPTN_VERSION)
 - [ ] Check [GH Workflow Integration Test for release branch](https://github.com/keptn/keptn/actions?query=workflow%3A%22Integration+Tests%22+branch%3Arelease-$KEPTN_VERSION)
@@ -195,8 +196,9 @@ follow https://github.com/keptn/keptn/wiki/Keptn-Contrib-Release-Checklist Step 
 - [ ] Draft release contains Helm Charts for jmeter-service and helm-service
 - [ ] Create a *draft* PR from release-$KEPTN_VERSION to master (automated using "Create Release Branch Workflow")
 
-Check on GCP Cloud Storage (Attention: This is not automated at the moment):
-- [ ] keptn-installer $KEPTN_VERSION (also index file needs to be updated)
+Check on GCP Cloud Storage:
+
+- [ ] keptn-installer $KEPTN_VERSION + index files updated
 
 Notify certain users and stakeholders about the release, such that they can test it and ensure compatibility with their services/docs. Make sure to provide instructions on how to download the CLI and install Keptn. **Make sure to let them know that this might not the final release, rather that it is a release candidate.**
 
@@ -227,7 +229,7 @@ Tests:
 - Pre-view of **keptn.sh/docs** > [ToDo: LINK]()
 
 **Note**: The following is partially covered by integration tests. For pre-releases it can be skipped.
-However, for GA releases the tests in this checklist need to be executed manually.
+However, for GA releases the tests in this checklist need to be executed manually. Focus on usability and how it feels for the end-user!
 
 - [ ] GCP - GKE - **Keptn core team**
   - [ ] installation: `keptn install`
@@ -299,8 +301,8 @@ follow https://github.com/keptn/keptn/wiki/Keptn-Contrib-Release-Checklist Step 
 **Note**: Some steps are only for GA releases, not for alpha, beta, etc.
 - [ ] Merge the PR at https://github.com/keptn/get.keptn.sh [version.json](https://github.com/keptn/get.keptn.sh/blob/master/src/version.json)
 
-Check on GCP Cloud Storage (Attention: This is not automated anymore): 
-- [ ] keptn-cli x.x.x
+Check on GCP Cloud Storage:
+
 - [ ] keptn-installer x.x.x
 
 Release Keptn
@@ -308,12 +310,12 @@ Release Keptn
 - [ ] Verify that installing Keptn CLI works via `curl -sL https://get.keptn.sh | KEPTN_VERSION=$KEPTN_VERSION bash` and execute `keptn version` to check the version number
 - [ ] Merge PR from **release-x.x.x** to **master** (**merge only if needed**)
 - [ ] Created new and empty release notes (releasenotes_develop.md) file on master branch
+- [ ] Update **Quick Start** on keptn.sh with newest release (**only for GA, not for pre-releases**)
+- [ ] Add release notes to: https://keptn.sh/docs/news/release_announcements/ (**only for GA, not for pre-releases; AUTOMATION WANTED**)
 
 ---
 ### Final steps
-- [ ] Update **Quick Start** on keptn.sh with newest release (**only for GA, not for pre-releases**)
-- [ ] Update [get.keptn.sh repo](https://github.com/keptn/get.keptn.sh) (which auto-uploads to get.keptn.sh S3 bucket with) newest release (**only for GA, not for alpha/beta releases**)
-- [ ] Add release notes to: https://keptn.sh/docs/news/release_announcements/ (**only for GA, not for pre-releases; AUTOMATION WANTED**)
+
 - [ ] Send out Slack notification
 - [ ] Send out Twitter notification
 - [ ] Send out Release-Email
