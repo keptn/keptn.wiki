@@ -137,7 +137,6 @@ Creating a new Keptn release consists of multiple steps.
 - [ ] _on release-$KEPTN_VERSION branch:_ version bump (**Is this needed?**)
 - [ ] _on release-$KEPTN_VERSION branch:_ releasenotes_develop.md renamed to releasenotes_**V$KEPTN_VERSION**.md
 - [ ] _on release-$KEPTN_VERSION branch:_ collect release-notes either based on GitHub Issues for this Release or via commit messages (**AUTOMATION WANTED**)
-
 - [ ] _on release-$KEPTN_VERSION branch:_ Don't forget: `git commit`, `git push [-u origin release-$KEPTN_VERSION]`
 - [ ] Create PR from release-$KEPTN_VERSION to master and request reviews (review of release notes is mandatory)
 - [ ] If the PR is mergeable and approved, get it merged into master (**don't squash merge**) 
@@ -177,6 +176,7 @@ follow https://github.com/keptn/keptn/wiki/Keptn-Contrib-Release-Checklist Step 
 - [ ] `keptn upgrade` - verify if any changes/migrations/... in the CLI command are needed for this release
 - [ ] `keptn upgrade` - Create a PR at https://github.com/keptn/get.keptn.sh and modify [version.json](https://github.com/keptn/get.keptn.sh/blob/master/src/version.json) accordingly
 - [ ] Upgrade docs available in https://keptn.sh/docs/
+- [ ] Where there changes on K8s roles made? If yes, ensure (automatically) that the least privileges are always enforced for Keptn K8s roles: Who has which rights?
 - [ ] Git submodule for *specification* directory in keptn release branch are updated (e.g., `cd specification && git fetch && git checkout $KEPTN_SPEC_VERSION && cd .. && git add specification && git commit -m "updated spec to $KEPTN_SPEC_VERSION" && git push`) 
    - **Note**: In case the `specification` directory in the keptn/keptn repo is empty, execute the following command **first**: `git submodule update --init`.
 - [ ] All relevant feature/bugfix/hotfix branches are merged into master
@@ -184,7 +184,6 @@ follow https://github.com/keptn/keptn/wiki/Keptn-Contrib-Release-Checklist Step 
 - [ ] Latest go-utils version is used (run: `go get github.com/keptn/go-utils@v$KEPTN_VERSION`) in all sub-folders that use it (see [this code snippet](https://github.com/keptn/go-utils/blob/247b98ef868c6234cf5cb5f852551c4746d472ea/.travis.yml#L56-L69) to use an example)
 - [ ] Latest kubernetes-utils version is used (run: `go get github.com/keptn/kubernetes-utils@v$KEPTN_VERSION`) in all sub-folders that use it: `api`, `cli`, `configuration-service`, `gatekeeper-service`, `helm-service`.
 - [ ] Keptn release notes are up-to-date in `releasenotes/develop.md` and spec version is referenced in release notes 
-
 - [ ] Use [Create Release Branch Workflow](https://github.com/keptn/keptn/actions/workflows/create_release_branch.yml) Workflow
 - [ ] Verify `release-$KEPTN_VERSION` and a PR have been created (automated using "Create Release Branch Workflow")
 - [ ] Ask stakeholders to review the release notes (*Note:* Do not use a GitHub DRAFT Release, it does not allow editing from multiple parties at the same time and we will lose changes**)
