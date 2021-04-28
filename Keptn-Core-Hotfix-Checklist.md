@@ -20,9 +20,9 @@ Within this process we provide an example based on "release-0.8.2" and "0.8.2-ho
   * Version (e.g., 0.8.0): 0.8.2-hotfix1
   * Which branch to create the release from (e.g., master): release-0.8.2
 
-3. Wait for the action to run. This should create a new branch called `release-0.8.2-hotfix1`, a PR from this branch back to master, and CI tasks should be running.
+4. Wait for the action to run. This should create a new branch called `release-0.8.2-hotfix1`, a PR from this branch back to master, and CI tasks should be running.
 
-4. Checkout the release branch locally, and create backports for each of the above linked PRs by cherry-pick all commits (not the Pull Requests itself)
+5. Checkout the release branch locally, and create backports for each of the above linked PRs by cherry-pick all commits (not the Pull Requests itself)
 
   **For each backport**, branch away from `release-0.8.2-hotfix1` branch and create a PR
   ```
@@ -34,14 +34,16 @@ Within this process we provide an example based on "release-0.8.2" and "0.8.2-ho
   ```
 
 
-5. Get the backport reviewed and merged into the release-0.8.2-hotfix1 branch
+6. Get the backport reviewed and merged into the release-0.8.2-hotfix1 branch
 
-6. Create release notes as a PR to the release-0.8.2-hotfix1 branch
+7. Create release notes as a PR to the release-0.8.2-hotfix1 branch
 
-7. Once everything has been approved and merged into the release-0.8.2-hotfix1 branch, check the CI pipeline for this branch: https://github.com/keptn/keptn/actions/workflows/CI.yml?query=branch%3Arelease-0.8.2-hotfix1+event%3Apush
+8. Once everything has been approved and merged into the release-0.8.2-hotfix1 branch, check the CI pipeline for this branch: https://github.com/keptn/keptn/actions/workflows/CI.yml?query=branch%3Arelease-0.8.2-hotfix1+event%3Apush
 
-8. Download the respective artifacts from that CI pipeline
+9. Download the respective artifacts from that CI pipeline
 
-9. Create a draft release, copy paste the release notes into it, and attach the respective artifacts (e.g., helm-service.tgz)
+10. Create a [draft release](https://github.com/keptn/keptn/releases), copy paste the release notes into it, and attach the respective artifacts (e.g., helm-service.tgz)
 
-10. Ask other Keptn core developers for final approval of the release
+11. Ask other Keptn core developers for final approval of the release
+
+12. Once everything is approved/clear, please press the *Publish* button on the release.
