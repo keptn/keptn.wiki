@@ -24,18 +24,15 @@ Within this process we provide an example based on "release-0.8.2" and "0.8.2-ho
 
 4. Checkout the release branch locally, and create backports for each of the above linked PRs by cherry-pick all commits (not the Pull Requests itself)
 
-4.a: 
-```
-git checkout master
-git pull
-git checkout release-0.8.2-hotfix1
-git pull
-# for each backport, branch away from release-0.8.2-hotfix1
-git checkout -b backport/1234/my-feature
-git cherry-pick COMMITID
-git push -u origin backport/1234/my-feature
-```
-Create a PR from backport/1234/my-feature to release-0.8.2-hotfix1
+  **For each backport**, branch away from `release-0.8.2-hotfix1` branch and create a PR
+  ```
+  git checkout release-0.8.2-hotfix1
+  git pull
+  git checkout -b backport/1234/my-feature
+  git cherry-pick COMMITID
+  git push -u origin backport/1234/my-feature
+  ```
+
 
 5. Get the backport reviewed and merged into the release-0.8.2-hotfix1 branch
 
