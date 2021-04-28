@@ -41,7 +41,7 @@ Create a PR from backport/1234/my-feature to release-0.8.2-hotfix1
 
 6. Create release notes as a PR to the release-0.8.2-hotfix1 branch
 
-7. Once everything has been approved and merged into the release-0.8.2-hotfix1 branch, check the CI pipeline for this branch: https://github.com/keptn/keptn/actions/workflows/CI.yml?query=branch%3Arelease-0.8.2-hotfix1
+7. Once everything has been approved and merged into the release-0.8.2-hotfix1 branch, check the CI pipeline for this branch: https://github.com/keptn/keptn/actions/workflows/CI.yml?query=branch%3Arelease-0.8.2-hotfix1+event%3Apush
 
 8. Download the respective artifacts from that CI pipeline
 
