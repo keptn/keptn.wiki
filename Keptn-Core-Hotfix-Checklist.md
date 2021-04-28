@@ -6,7 +6,7 @@ For that matter, a hotfix release should only contain those components that have
 
 ## Process
 
-Within this process we provide an example based on "release-0.8.2" and "0.8.2-hotfix1". Please adapt accordingly.
+Within this process we provide an example based on "release-0.8.2" and "0.8.2-hotfix1" where we released a new version of helm-service.tgz for execution plane installation. Please adapt instructions to your needs.
 
 1. Collect all PRs relevant for this hotfix
 
@@ -45,6 +45,6 @@ Create a PR from backport/1234/my-feature to release-0.8.2-hotfix1
 
 8. Download the respective artifacts from that CI pipeline
 
-9. Create a draft release and attach the respective artifacts
+9. Create a draft release, copy paste the release notes into it, and attach the respective artifacts (e.g., helm-service.tgz)
 
 10. Ask other Keptn core developers for final approval of the release
