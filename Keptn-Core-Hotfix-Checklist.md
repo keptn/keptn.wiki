@@ -40,10 +40,12 @@ Within this process we provide an example based on "release-0.8.2" and "0.8.2-ho
 
 8. Once everything has been approved and merged into the release-0.8.2-hotfix1 branch, check the CI pipeline for this branch: https://github.com/keptn/keptn/actions/workflows/CI.yml?query=branch%3Arelease-0.8.2-hotfix1+event%3Apush
 
-9. Download the respective artifacts from that CI pipeline
+9. Download artifacts from the respective CI pipeline
 
 10. Create a [draft release](https://github.com/keptn/keptn/releases), copy paste the release notes into it, and attach the respective artifacts (e.g., helm-service.tgz)
 
-11. Ask other Keptn core developers for final approval of the release
+11. In case you are not releasing the CLI, mark the release as a pre-release. (This is in order to ensure that `curl get.keptn.sh` still works)
+
+12. Ask other Keptn core developers for final approval of the release
 
 12. Once everything is approved/clear, please press the *Publish* button on the release.
