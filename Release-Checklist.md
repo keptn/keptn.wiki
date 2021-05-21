@@ -232,20 +232,20 @@ However, for GA releases the tests in this checklist need to be executed manuall
 
 - [ ] GCP - GKE - **Keptn core team**
   - [ ] installation: `keptn install`
-    - [ ] quality gates UC completed according to tutorials.keptn.sh with Dynatrace
-    - [ ] quality gates UC completed according to tutorials.keptn.sh with Prometheus
+    - [ ] Quality Gates UC completed according to tutorials.keptn.sh with Dynatrace
+    - [ ] Quality Gates UC completed according to tutorials.keptn.sh with Prometheus
   - [ ] Installation: `keptn install --use-case=continuous-delivery`
-    - [ ] All tutorials completed with Dynatrace
+    - [ ] Tutorials completed with [Dynatrace](https://tutorials.keptn.sh/tutorials/keptn-full-tour-dynatrace-08/index.html#0)
         - [ ] Onboarding a Service
         - [ ] Deployments with Quality Gates
         - [ ] Up-scale with Dynatrace
         - [ ] Self-healing with Feature Flags
-    - [ ] All tutorials completed with Prometheus 
+        - [ ] Are there changes required on the Tutorial? > Please file a PR
+    - [ ] Tutorials completed with [Prometheus](https://tutorials.keptn.sh/tutorials/keptn-full-tour-prometheus-08/index.html#0)
         - [ ] Onboarding a Service
         - [ ] Deployments with Quality Gates
         - [ ] Up-scale with Prometheus
-  - [ ] Bridge verified
-  - [ ] Delete a project used in the use cases: `keptn delete project`
+        - [ ] Are there changes required on the Tutorial? > Please file a PR
   - [ ] Uninstall Keptn from cluster: `keptn uninstall`
   - [ ] Update https://keptn.sh/docs/x.x.x/operate/install/ based on used K8s version
 - [ ] Azure - AKS
@@ -262,7 +262,7 @@ However, for GA releases the tests in this checklist need to be executed manuall
       - [ ] Up-scale with Dynatrace
       - [ ] Self-healing with Feature Flags
   - [ ] Update https://keptn.sh/docs/x.x.x/operate/install/ based on used K8s version
-- [ ] (AG) OpenShift 3.11 - MiniShift
+- [ ] OpenShift 3.11 - MiniShift
   - [ ] Update https://keptn.sh/docs/x.x.x/operate/install/ based on used OpenShift version
 - [ ] OpenShift 4.x
   - [ ] All tutorials completed with Dynatrace
