@@ -177,7 +177,7 @@ follow https://github.com/keptn/keptn/wiki/Keptn-Contrib-Release-Checklist Step 
 - [ ] `keptn upgrade` - Create a PR at https://github.com/keptn/get.keptn.sh and modify [version.json](https://github.com/keptn/get.keptn.sh/blob/master/src/version.json) accordingly
 - [ ] Upgrade docs available in https://keptn.sh/docs/
 - [ ] Where there changes on K8s roles made? If yes, ensure (automatically) that the least privileges are always enforced for Keptn K8s roles: Who has which rights?
-- [ ] Git submodule for *specification* directory in keptn release branch are updated (e.g., `cd specification && git fetch && git checkout $KEPTN_SPEC_VERSION && cd .. && git add specification && git commit -m "updated spec to $KEPTN_SPEC_VERSION" && git push`) 
+- [ ] Git submodule for *specification* directory in keptn release branch are updated (e.g., `cd specification && git fetch && git checkout $KEPTN_SPEC_VERSION && cd .. && git add specification && git commit -m "updated spec to $KEPTN_SPEC_VERSION" --signoff && git push`) 
    - **Note**: In case the `specification` directory in the keptn/keptn repo is empty, execute the following command **first**: `git submodule update --init`.
 - [ ] All relevant feature/bugfix/hotfix branches are merged into master
 - [ ] **Cleanup (Requires ADMIN role):** Inactive branches are deleted
