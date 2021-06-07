@@ -8,11 +8,13 @@ For that matter, a hotfix release should only contain those components that have
 
 Within this process, an example based on "release-0.8.2" and "0.8.2-hotfix1" is provided, for which a new version of helm-service.tgz for execution plane installation was released. Please adapt instructions to your needs.
 
-1. Collect all PRs relevant for this hotfix
+1. Collect all PRs relevant for the hotfix:
 
   * e.g., https://github.com/keptn/keptn/pull/3892
 
-2. Create a simple release issue that provides more information about the release and links to the PRs, e.g.: https://github.com/keptn/keptn/issues/3909
+2. Create a simple release issue that provides more information about the release and links to the PRs:
+
+  * e.g.: https://github.com/keptn/keptn/issues/3909
 
 3. Create a release-branch based on an existing release using the [Create Release Branch Action](https://github.com/keptn/keptn/actions/workflows/create_release_branch.yml)
 
@@ -20,7 +22,7 @@ Within this process, an example based on "release-0.8.2" and "0.8.2-hotfix1" is 
   * Version (e.g., 0.8.0): `0.8.2-hotfix1`
   * Which branch to create the release from (e.g., master): `release-0.8.2`
 
-4. Wait for the action to run. This should create a new branch called `release-0.8.2-hotfix1`, a PR from this branch back to master, and CI tasks should be running.
+4. Wait for the action to run. This creates a new branch called `release-0.8.2-hotfix1`, a PR from this branch back to master, and CI tasks are running.
 
 5. Checkout the release branch locally, and create backports for each of the above linked PRs by cherry-picking all commits (not the Pull Requests)
 
@@ -32,7 +34,6 @@ Within this process, an example based on "release-0.8.2" and "0.8.2-hotfix1" is 
   git cherry-pick COMMITID
   git push -u origin backport/1234/my-feature
   ```
-
 
 6. Get the backport reviewed and merged into the release-0.8.2-hotfix1 branch
 
