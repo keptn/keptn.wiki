@@ -55,7 +55,7 @@ Creating a new Keptn release consists of multiple steps.
 
 * **Link to milestone(s): [Milestone $KEPTN_VERSION](https://github.com/keptn/keptn/milestone/INSERTLINKTOMILESTONE)** (**TODO: Insert link to milestone**)
 * **Release Date: <= Month XX th, 2021** (**TODO: Specify release date**)
-* **Release Manager: Firstname Lastname (Insert GitHub Handle here)** (**TODO: Specify a release manager**)
+* **Release Managers: Firstname Lastname (Insert GitHub Handle here)** (**TODO: Specify two release managers**)
 
 ## Prerequisites
 
