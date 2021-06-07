@@ -1,12 +1,12 @@
 # Create a hotfix release for Keptn Core
 
-Creating a hotfix release for Keptn Core is meant to be a simple process of "just releasing" the relevant changes, without having to go through the whole release process.
+Creating a hotfix release for Keptn Core is meant to be a simple process of *just releasing* the relevant changes, without having to go through the whole release process.
 
 For that matter, a hotfix release should only contain those components that have been changed, it should **not** be a full release of Keptn.
 
 ## Process
 
-Within this process we provide an example based on "release-0.8.2" and "0.8.2-hotfix1" where we released a new version of helm-service.tgz for execution plane installation. Please adapt instructions to your needs.
+Within this process, an example based on "release-0.8.2" and "0.8.2-hotfix1" is provided, for which a new version of helm-service.tgz for execution plane installation was released. Please adapt instructions to your needs.
 
 1. Collect all PRs relevant for this hotfix
 
@@ -16,13 +16,13 @@ Within this process we provide an example based on "release-0.8.2" and "0.8.2-ho
 
 3. Create a release-branch based on an existing release using the [Create Release Branch Action](https://github.com/keptn/keptn/actions/workflows/create_release_branch.yml)
 
-  * Use workflow from: master
-  * Version (e.g., 0.8.0): 0.8.2-hotfix1
-  * Which branch to create the release from (e.g., master): release-0.8.2
+  * Use workflow from: `master`
+  * Version (e.g., 0.8.0): `0.8.2-hotfix1`
+  * Which branch to create the release from (e.g., master): `release-0.8.2`
 
 4. Wait for the action to run. This should create a new branch called `release-0.8.2-hotfix1`, a PR from this branch back to master, and CI tasks should be running.
 
-5. Checkout the release branch locally, and create backports for each of the above linked PRs by cherry-pick all commits (not the Pull Requests itself)
+5. Checkout the release branch locally, and create backports for each of the above linked PRs by cherry-picking all commits (not the Pull Requests)
 
   **For each backport**, branch away from `release-0.8.2-hotfix1` branch and create a PR
   ```
@@ -42,7 +42,7 @@ Within this process we provide an example based on "release-0.8.2" and "0.8.2-ho
 
 9. Download artifacts from the respective CI pipeline
 
-10. Create a [draft release](https://github.com/keptn/keptn/releases), copy paste the release notes into it, and attach the respective artifacts (e.g., helm-service.tgz)
+10. Create a [draft release](https://github.com/keptn/keptn/releases), copy-paste the release notes into it, and attach the respective artifacts (e.g., helm-service.tgz)
 
 11. In case you are not releasing the CLI, mark the release as a pre-release. (This is in order to ensure that `curl get.keptn.sh` still works)
 
