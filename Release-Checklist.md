@@ -160,7 +160,6 @@ Creating a new Keptn release consists of multiple steps.
 - [ ] dynatrace-service > **dynatrace-service:x.x.x**
 - [ ] dynatrace-sli-service > **dynatrace-sli-service:x.x.x**
 - [ ] prometheus-service > **prometheus-service:x.x.x**
-- [ ] prometheus-sli-service > **prometheus-sli-service:x.x.x**
 - [ ] argo-service > **argo-service:x.x.x**
 - [ ] servicenow-service > **servicenow-service:x.x.x**
 - [ ] notification-service > **notification-service:x.x.x**
@@ -286,7 +285,6 @@ However, for GA releases the tests in this checklist need to be executed manuall
 - [ ] dynatrace-service > **dynatrace-service:x.x.x**
 - [ ] dynatrace-sli-service > **dynatrace-sli-service:x.x.x**
 - [ ] prometheus-service > **prometheus-service:x.x.x**
-- [ ] prometheus-sli-service > **prometheus-sli-service:x.x.x**
 - [ ] argo-service > **argo-service:x.x.x**
 - [ ] servicenow-service > **servicenow-service::x.x.x**
 - [ ] notification-service > **notification-service:x.x.x**
