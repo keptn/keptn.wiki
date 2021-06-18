@@ -309,7 +309,7 @@ Release Keptn
 - [ ] Created new and empty release notes (releasenotes_develop.md) file on master branch
 - [ ] Update **Quick Start** on keptn.sh with newest release (**only for GA, not for pre-releases**)
 - [ ] Add release notes to: https://keptn.sh/docs/news/release_announcements/ (**only for GA, not for pre-releases; AUTOMATION WANTED**)
-
+- [ ] Update: https://github.com/keptn/keptn.github.io/blob/master/layouts/partials/announcement.html
 ---
 ### Final steps
 
