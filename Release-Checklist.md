@@ -180,8 +180,8 @@ follow https://github.com/keptn/keptn/wiki/Keptn-Contrib-Release-Checklist Step 
    - **Note**: In case the `specification` directory in the keptn/keptn repo is empty, execute the following command **first**: `git submodule update --init`.
 - [ ] All relevant feature/bugfix/hotfix branches are merged into master
 - [ ] **Cleanup (Requires ADMIN role):** Inactive branches are deleted
-- [ ] Latest go-utils version is used (run: `go get github.com/keptn/go-utils@v$KEPTN_VERSION`) in all sub-folders that use it (see [this code snippet](https://github.com/keptn/go-utils/blob/247b98ef868c6234cf5cb5f852551c4746d472ea/.travis.yml#L56-L69) to use an example)
-- [ ] Latest kubernetes-utils version is used (run: `go get github.com/keptn/kubernetes-utils@v$KEPTN_VERSION`) in all sub-folders that use it: `api`, `cli`, `configuration-service`, `gatekeeper-service`, `helm-service`.
+- [ ] Latest go-utils version is used (run: `go get github.com/keptn/go-utils@v$KEPTN_VERSION && go get ./... && go mod tidy`) in all sub-folders that use it (see [this code snippet](https://github.com/keptn/go-utils/blob/247b98ef868c6234cf5cb5f852551c4746d472ea/.travis.yml#L56-L69) to use an example)
+- [ ] Latest kubernetes-utils version is used (run: `go get github.com/keptn/kubernetes-utils@v$KEPTN_VERSION && go get ./... && go mod tidy`) in all sub-folders that use it: `api`, `cli`, `configuration-service`, `gatekeeper-service`, `helm-service`.
 - [ ] Keptn release notes are up-to-date in `releasenotes/develop.md` and spec version is referenced in release notes 
 - [ ] Use [Create Release Branch Workflow](https://github.com/keptn/keptn/actions/workflows/create_release_branch.yml) Workflow
 - [ ] Verify `release-$KEPTN_VERSION` and a PR have been created (automated using "Create Release Branch Workflow")
