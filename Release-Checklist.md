@@ -175,9 +175,8 @@ follow https://github.com/keptn/keptn/wiki/Keptn-Contrib-Release-Checklist Step 
 - [ ] `keptn upgrade` - verify if any changes/migrations/... in the CLI command are needed for this release
 - [ ] `keptn upgrade` - Create a PR at https://github.com/keptn/get.keptn.sh and modify [version.json](https://github.com/keptn/get.keptn.sh/blob/master/src/version.json) accordingly
 - [ ] Upgrade docs available in https://keptn.sh/docs/
-- [ ] Where there changes on K8s roles made? If yes, ensure (automatically) that the least privileges are always enforced for Keptn K8s roles: Who has which rights?
-- [ ] Git submodule for *specification* directory in keptn release branch are updated (e.g., `cd specification && git fetch && git checkout $KEPTN_SPEC_VERSION && cd .. && git add specification && git commit -m "updated spec to $KEPTN_SPEC_VERSION" --signoff && git push`) 
-   - **Note**: In case the `specification` directory in the keptn/keptn repo is empty, execute the following command **first**: `git submodule update --init`.
+- [ ] Were there changes on K8s roles made? If yes, ensure (automatically) that the least privileges are always enforced for Keptn K8s roles: Who has which rights?
+- [ ] Ensure that the latest auto-generated PR to update the keptn spec is merged. This PR is there to update the specification submodule when a new version of the spec is released.
 - [ ] All relevant feature/bugfix/hotfix branches are merged into master
 - [ ] **Cleanup (Requires ADMIN role):** Inactive branches are deleted
 - [ ] Latest go-utils version is used (run: `go get github.com/keptn/go-utils@v$KEPTN_VERSION && go get ./... && go mod tidy`) in all sub-folders that use it (see [this code snippet](https://github.com/keptn/go-utils/blob/247b98ef868c6234cf5cb5f852551c4746d472ea/.travis.yml#L56-L69) to use an example)
