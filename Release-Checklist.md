@@ -17,9 +17,16 @@ Creating a new Keptn release consists of multiple steps.
 
 ## Preparations
 
+### Versioning scheme for Keptn 
+The projects versioning scheme is related to the [semantic versioning](https://semver.org/spec/v2.0.0.html) structure and implemented for Keptn as follows:
+
+* **Major**: currently 0 as the spec is actively developed and not yet finalized
+* **Minor**: is incremented for new features (including [Keptn Enhancement Proposals](https://github.com/keptn/enhancement-proposals)) and if a breaking change in the [Keptn spec](https://github.com/keptn/spec) occurs
+* **Patch**: contains patches and bug fixes 
+
 ### Select semantic versions
 
-* Choose a semantic version :bomb: for each release (Keptn, spec, keptn-contrib/keptn-sandbox services) and verify that it is semantic (using https://jubianchi.github.io/semver-check/#/version/0.1.2-alpha1 )
+* Choose a semantic version for each release (Keptn, spec, keptn-contrib/keptn-sandbox services) and verify that it is semantic (using https://jubianchi.github.io/semver-check/#/version/0.1.2-alpha1 )
   * for keptn/keptn, keptn/examples, keptn/go-utils, keptn/kubernetes-utils: $KEPTN_VERSION
   * for keptn/spec (if needed): $KEPTN_SPEC_VERSION
   * *Note*: For pre-releases, e.g., alpha/beta/rc versions, please make sure to carry the same pre-release suffix for the above repositories
