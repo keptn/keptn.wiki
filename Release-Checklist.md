@@ -142,7 +142,7 @@ The projects versioning scheme is related to the [semantic versioning](https://s
 - [ ] **Cleanup (Requires ADMIN role):** Inactive branches are deleted
 - [ ] If this is a fix/patch release and a maintenance branch (`0.N.x`) isn't there yet for the current feature/minor version, create the according branch. (for release of next bug version after `v0.8.6` use the branch `0.8.x`)
       If this is an arbitrary release with other features, then the release should not happen on a maintenance branch but rather from master directly to automatically create a new feature/minor version.
-- [ ] If you're happy with everything, pull the trigger and release keptn/go-utils, use the 'Release' GitHub action a trigger a manual run with the branch that you want to release from. (** ⚠️ CAUTION: this will create the release!**)
+- [ ] If you're happy with everything, pull the trigger and release keptn/go-utils, use the 'Release' GitHub action a trigger a manual run with the branch that you want to release from. (❗️ **CAUTION: this will create the release!** ❗️)
 - [ ] Create PR from the released branch to master and request reviews (review of release notes is mandatory)
 - [ ] If the PR is mergeable and approved, get it squash & merged into master (**don't delete the branch if it was a maintenance release**) 
 - [ ] Notify Developers on Slack that a new release has been created (**AUTOMATION WANTED**)
