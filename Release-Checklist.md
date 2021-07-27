@@ -208,7 +208,8 @@ Notify certain users and stakeholders about the release, such that they can test
 
 - [ ] keptn-sockshop/carts released 
 - [ ] keptn.sh/docs/integrations/ is up-to-date
-- [ ] keptn CLI command docu generated and updated on keptn.sh/docs/x.x.x/reference/cli/commands/ (**TODO: Update link to docs**)
+- [ ] keptn CLI command docs generated and updated on keptn.sh/docs/x.x.x/reference/cli/commands/ (**TODO: Update link to docs**)
+      A PR with the updated CLI command docs was create after the tag for keptn/keptn was pushed. You will find the PR in the keptn/keptn.github.io repo.
 - [ ] keptn.sh/docs/ is up-to-date
 - [ ] tutorials.keptn.sh: update of tutorials in this branch/PR: xyz (**TODO: Add link to PR/branch**)
 
