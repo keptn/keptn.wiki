@@ -159,8 +159,6 @@ The projects versioning scheme is related to the [semantic versioning](https://s
 **Please update version tags of below services accordingly; use semantic versioning**
 
 **foreach:**
-- [ ] dynatrace-service > **dynatrace-service:x.x.x**
-- [ ] dynatrace-sli-service > **dynatrace-sli-service:x.x.x**
 - [ ] prometheus-service > **prometheus-service:x.x.x**
 - [ ] argo-service > **argo-service:x.x.x**
 - [ ] servicenow-service > **servicenow-service:x.x.x**
@@ -174,15 +172,15 @@ follow https://github.com/keptn/keptn/wiki/Keptn-Contrib-Release-Checklist Step 
 
 ---
 ### Step 6 - Release of Keptn
+- [ ] Update JMeter readme to reference $KEPTN_VERSION
 - [ ] `keptn upgrade` - verify if any changes/migrations/... in the CLI command are needed for this release
 - [ ] `keptn upgrade` - Create a PR at https://github.com/keptn/get.keptn.sh and modify [version.json](https://github.com/keptn/get.keptn.sh/blob/master/src/version.json) accordingly
 - [ ] Upgrade docs available in https://keptn.sh/docs/
 - [ ] Were there changes on K8s roles made? If yes, ensure (automatically) that the least privileges are always enforced for Keptn K8s roles: Who has which rights?
-- [ ] Ensure that the latest auto-generated PR to update the keptn spec is merged. This PR is there to update the specification submodule when a new version of the spec is released.
+- [ ] Ensure that the latest auto-generated PR to update the git submodule spec is merged in keptn/keptn. This PR is there to update the specification submodule when a new version of the spec is released.
 - [ ] All relevant feature/bugfix/hotfix branches are merged into master
 - [ ] **Cleanup (Requires ADMIN role):** Inactive branches are deleted
-- [ ] Latest go-utils version is used (run: `go get github.com/keptn/go-utils@v$KEPTN_VERSION && go get ./... && go mod tidy`) in all sub-folders that use it (see [this code snippet](https://github.com/keptn/go-utils/blob/247b98ef868c6234cf5cb5f852551c4746d472ea/.travis.yml#L56-L69) to use an example)
-- [ ] Latest kubernetes-utils version is used (run: `go get github.com/keptn/kubernetes-utils@v$KEPTN_VERSION && go get ./... && go mod tidy`) in all sub-folders that use it: `api`, `cli`, `configuration-service`, `gatekeeper-service`, `helm-service`.
+- [ ] Latest go-utils version is used (run: `go get github.com/keptn/go-utils@v$KEPTN_VERSION && go get ./... && go mod tidy`) in all sub-folders that use it (see [this code snippet](https://gist.github.com/thisthat/c6b9018290ef3faeaa5c32ed39dc2fa8)) and the latest kubernetes-utils version is used (run: `go get github.com/keptn/kubernetes-utils@v$KEPTN_VERSION && go get ./... && go mod tidy`) in all sub-folders that use it (see [this code snippet](https://gist.github.com/thisthat/0431369bb1e1e747bc36350c1263e931)). 
 - [ ] Keptn release notes are up-to-date in `releasenotes/develop.md` and spec version is referenced in release notes 
 - [ ] Use [Create Release Branch Workflow](https://github.com/keptn/keptn/actions/workflows/create_release_branch.yml) Workflow
 - [ ] Verify `release-$KEPTN_VERSION` and a PR have been created (automated using "Create Release Branch Workflow")
@@ -193,7 +191,6 @@ follow https://github.com/keptn/keptn/wiki/Keptn-Contrib-Release-Checklist Step 
 - [ ] Draft release contains CLI binaries for Linux, Windows and MacOS
 - [ ] Draft release contains Keptn installer helm chart
 - [ ] Draft release contains Helm Charts for jmeter-service and helm-service
-- [ ] Create a *draft* PR from release-$KEPTN_VERSION to master (automated using "Create Release Branch Workflow")
 
 Check on GCP Cloud Storage:
 
@@ -206,12 +203,20 @@ Notify certain users and stakeholders about the release, such that they can test
 ---
 ### Step 7 - Final Preparation phase
 
-- [ ] keptn-sockshop/carts released 
 - [ ] keptn.sh/docs/integrations/ is up-to-date
 - [ ] keptn CLI command docs generated and updated on keptn.sh/docs/x.x.x/reference/cli/commands/ (**TODO: Update link to docs**)
-      A PR with the updated CLI command docs was create after the tag for keptn/keptn was pushed. You will find the PR in the keptn/keptn.github.io repo.
+      A PR with the updated CLI command docs was created after the tag for keptn/keptn was pushed. You will find the PR in the keptn/keptn.github.io repo.
 - [ ] keptn.sh/docs/ is up-to-date
 - [ ] tutorials.keptn.sh: update of tutorials in this branch/PR: xyz (**TODO: Add link to PR/branch**)
+  * Copy all 00.md files in site/tutorials and rename
+  * Change tags and id in the .md files accordingly
+  * Change versions 00 and 0.0 in the .md files
+  * Copy all 00 folders in site/tutorials and rename  
+  * Copy site/app/views/keptn00x folder
+  * Edit site/app/views/keptn00x/view.json
+  * Copy site/tutorials/assets/…/0.0 where needed
+  * Run builder.sh
+
 
 ---
 ### Step 8 - Test phase
@@ -228,7 +233,7 @@ Tests:
 - For keptn-contrib services: follow https://github.com/keptn/keptn/wiki/Keptn-Contrib-Release-Checklist Step 2
 - Pre-view of **keptn.sh/docs** > [ToDo: LINK]()
 
-**Note**: The following is partially covered by integration tests. For pre-releases it can be skipped.
+**Note**: The following is partially covered by integration tests. For pre-releases, it can be skipped.
 However, for GA releases the tests in this checklist need to be executed manually. Focus on usability and how it feels for the end-user!
 
 - [ ] GCP - GKE - **Keptn core team**
