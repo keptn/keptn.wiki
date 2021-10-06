@@ -97,17 +97,13 @@ The projects versioning scheme is related to the [semantic versioning](https://s
 
 - [ ] All release-related feature/bugfix/hotfix branches are merged into master (please check back with the PR owner)
 - [ ] **Cleanup (Requires ADMIN role):** Inactive branches are deleted
-- [ ] Created `release-$KEPTN_VERSION` branch: `git checkout -b release-$KEPTN_VERSION` - ensure semantic version is used
-- [ ] _on release-$KEPTN_VERSION branch:_ releasenotes_develop.md renamed to releasenotes_**V$KEPTN_VERSION**.md (**AUTOMATION WANTED**)
-- [ ] _on release-$KEPTN_VERSION branch:_ collect release-notes either based on GitHub Issues for this Release or via commit messages (**AUTOMATION WANTED**)
-- [ ] _on release-$KEPTN_VERSION branch:_ Update README.md with links to *Maintained Examples and Keptn Use cases* (not necessary for pre-releases)
-- [ ] _on release-$KEPTN_VERSION branch:_ Don't forget: `git commit`, `git push [-u origin release-$KEPTN_VERSION]`
-- [ ] Create PR from release-$KEPTN_VERSION to master and request reviews (review of release notes is mandatory)
-- [ ] If the PR is mergeable and approved, get it merged into master (**don't squash merge**) 
-- [ ] *Draft* a new release https://github.com/keptn/examples/releases with the release notes on the `release-$KEPTN_VERSION` branch (not on **master**) (**AUTOMATION WANTED**)
-- [ ] If you're happy with everything, pull the trigger and release the examples
+- [ ] If this is a fix/patch release and a maintenance branch (`0.N.x`) isn't there yet for the current feature/minor version, create the according branch. (for release of next bug version after `0.8.6` use the branch `0.8.x`)
+  If this is an arbitrary release with other features, then the release should not happen on a maintenance branch but rather from master directly to automatically create a new feature/minor version.
+- [ ] If you're happy with everything, pull the trigger and release keptn/examples, use the 'Release' GitHub action and trigger a manual run with the branch that you want to release from. (❗️ **CAUTION: this will create the release commit and tag!** ❗️)
+- [ ] The GitHub release was created in draft mode. Double check the content of the new release and then publish it if everything is correct.
+- [ ] If the release was done from a maintenance branch, create a PR from the released branch to master and request reviews (review of release notes is mandatory)
+- [ ] If the PR is mergeable and approved, get it squash & merged into master (**don't delete the branch if it was a maintenance release, restore the branch if GitHub automatically deleted it!**)
 - [ ] Notify Developers on Slack that a new release has been created (**AUTOMATION WANTED**)
-- [ ] Created new and empty release notes (releasenotes_develop.md) file on master branch
 
 --- 
 ### Step 3 - Release of Keptn kubernetes-utils
