@@ -156,7 +156,6 @@ The projects versioning scheme is related to the [semantic versioning](https://s
 - [ ] prometheus-service > **prometheus-service:x.x.x**
 - [ ] argo-service > **argo-service:x.x.x**
 - [ ] servicenow-service > **servicenow-service:x.x.x**
-- [ ] notification-service > **notification-service:x.x.x**
 - [ ] unleash-service > **unleash-service:x.x.x**
 
 follow https://github.com/keptn/keptn/wiki/Keptn-Contrib-Release-Checklist Step 1
@@ -288,7 +287,6 @@ However, for GA releases the tests in this checklist need to be executed manuall
 - [ ] prometheus-service > **prometheus-service:x.x.x**
 - [ ] argo-service > **argo-service:x.x.x**
 - [ ] servicenow-service > **servicenow-service::x.x.x**
-- [ ] notification-service > **notification-service:x.x.x**
 - [ ] unleash-service > **unleash-service:x.x.x**
 
 follow https://github.com/keptn/keptn/wiki/Keptn-Contrib-Release-Checklist Step 3
