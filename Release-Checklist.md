@@ -17,20 +17,20 @@ Creating a new Keptn release consists of multiple steps.
 
 ## Preparations
 
-### Versioning scheme for Keptn 
+### Versioning scheme for Keptn
 The projects versioning scheme is related to the [semantic versioning](https://semver.org/spec/v2.0.0.html) structure and implemented for Keptn as follows:
 
 * **Major**: currently 0 as the spec is actively developed and not yet finalized
 * **Minor**: is incremented for new features (including [Keptn Enhancement Proposals](https://github.com/keptn/enhancement-proposals)) and if a breaking change in the [Keptn spec](https://github.com/keptn/spec) occurs
-* **Patch**: contains patches and bug fixes 
+* **Patch**: contains patches and bug fixes
 
 ### Select semantic versions
 
 * Choose a semantic version for each release (Keptn, spec, keptn-contrib/keptn-sandbox services) and verify that it is semantic (using https://jubianchi.github.io/semver-check/#/version/0.1.2-alpha1 )
-  * for keptn/keptn, keptn/examples, keptn/go-utils, keptn/kubernetes-utils: $KEPTN_VERSION
-  * for keptn/spec (if needed): $KEPTN_SPEC_VERSION
-  * *Note*: For pre-releases, e.g., alpha/beta/rc versions, please make sure to carry the same pre-release suffix for the above repositories
-  * Optional: Define versions for keptn-contrib/keptn-sandbox services, if needed
+    * for keptn/keptn, keptn/examples, keptn/go-utils, keptn/kubernetes-utils: $KEPTN_VERSION
+    * for keptn/spec (if needed): $KEPTN_SPEC_VERSION
+    * *Note*: For pre-releases, e.g., alpha/beta/rc versions, please make sure to carry the same pre-release suffix for the above repositories
+    * Optional: Define versions for keptn-contrib/keptn-sandbox services, if needed
 * Replace every occurance of `$KEPTN_VERSION` within this checklist with the actual version
 * Replace every occurance of `$KEPTN_SPEC_VERSION` within this checklist with the actual version
 
@@ -51,7 +51,7 @@ The projects versioning scheme is related to the [semantic versioning](https://s
 **Please keep in mind**
 * Pipeline needs to be green :heavy_check_mark: and tests need to be successful (Exception: pre-releases, e.g., alpha, beta, rc).
 * Bugs :bug: first policy is strict - if a bug is found, it needs to be fixed.
-* If during testing a problem is found, it should be fixed with a Pull Request straight away :muscle:. It is not required to create a new GitHub issue about it, but feel free to do so (especially if you can't fix it yourself or a discussion is required). 
+* If during testing a problem is found, it should be fixed with a Pull Request straight away :muscle:. It is not required to create a new GitHub issue about it, but feel free to do so (especially if you can't fix it yourself or a discussion is required).
 * Some parts of this release issue contain the word **TODO** with a task behind it, e.g., **TODO: Insert link**
 
 **Feel free to delete everything above the following line when creating the GH release issue**
@@ -69,7 +69,7 @@ The projects versioning scheme is related to the [semantic versioning](https://s
 ### Step 1 - Release of keptn/spec [OPTIONAL]
 
 **In case no new keptn/spec is released:**
-- [ ] This version of Keptn does not require a new version of keptn/spec. 
+- [ ] This version of Keptn does not require a new version of keptn/spec.
 
 **else:**
 
@@ -108,7 +108,7 @@ The projects versioning scheme is related to the [semantic versioning](https://s
 --- 
 ### Step 3 - Release of Keptn kubernetes-utils
 
-* **Artifact:** GitHub Release of `keptn/kubernetes-utils:v$KEPTN_VERSION` 
+* **Artifact:** GitHub Release of `keptn/kubernetes-utils:v$KEPTN_VERSION`
 * **Assignee**: Firstname Lastname (insert GitHub handle here) (**TODO: Assign this step to someone**)
 * **Repo**: https://github.com/keptn/kubernetes-utils
 * **Note:** The `v` in the version, which can be used in GoLang using `go get github.com/keptn/kubernetes-utils@v$KEPTN_VERSION`
@@ -126,7 +126,7 @@ The projects versioning scheme is related to the [semantic versioning](https://s
 --- 
 ### Step 4 - Release of Keptn go-utils
 
-* **Artifact:** GitHub Release of `keptn/go-utils:v$KEPTN_VERSION` 
+* **Artifact:** GitHub Release of `keptn/go-utils:v$KEPTN_VERSION`
 * **Assignee**: Firstname Lastname (insert GitHub handle here) (**TODO: Assign this step to someone**)
 * **Repo**: https://github.com/keptn/go-utils
 * **Note:** The `v` in the version, which can be used in GoLang using `go get github.com/keptn/go-utils@v$KEPTN_VERSION`
@@ -154,9 +154,6 @@ The projects versioning scheme is related to the [semantic versioning](https://s
 
 **foreach:**
 - [ ] prometheus-service > **prometheus-service:x.x.x**
-- [ ] argo-service > **argo-service:x.x.x**
-- [ ] servicenow-service > **servicenow-service:x.x.x**
-- [ ] unleash-service > **unleash-service:x.x.x**
 
 follow https://github.com/keptn/keptn/wiki/Keptn-Contrib-Release-Checklist Step 1
 
@@ -173,8 +170,8 @@ follow https://github.com/keptn/keptn/wiki/Keptn-Contrib-Release-Checklist Step 
 - [ ] Ensure that the latest auto-generated PR to update the git submodule spec is merged in keptn/keptn. This PR is there to update the specification submodule when a new version of the spec is released.
 - [ ] All relevant feature/bugfix/hotfix branches are merged into master
 - [ ] **Cleanup (Requires ADMIN role):** Inactive branches are deleted
-- [ ] Latest go-utils version is used (run: `go get github.com/keptn/go-utils@v$KEPTN_VERSION && go get ./... && go mod tidy`) in all sub-folders that use it (see [this code snippet](https://gist.github.com/thisthat/c6b9018290ef3faeaa5c32ed39dc2fa8)) and the latest kubernetes-utils version is used (run: `go get github.com/keptn/kubernetes-utils@v$KEPTN_VERSION && go get ./... && go mod tidy`) in all sub-folders that use it (see [this code snippet](https://gist.github.com/thisthat/0431369bb1e1e747bc36350c1263e931)). 
-- [ ] Keptn release notes are up-to-date in `releasenotes/develop.md` and spec version is referenced in release notes 
+- [ ] Latest go-utils version is used (run: `go get github.com/keptn/go-utils@v$KEPTN_VERSION && go get ./... && go mod tidy`) in all sub-folders that use it (see [this code snippet](https://gist.github.com/thisthat/c6b9018290ef3faeaa5c32ed39dc2fa8)) and the latest kubernetes-utils version is used (run: `go get github.com/keptn/kubernetes-utils@v$KEPTN_VERSION && go get ./... && go mod tidy`) in all sub-folders that use it (see [this code snippet](https://gist.github.com/thisthat/0431369bb1e1e747bc36350c1263e931)).
+- [ ] Keptn release notes are up-to-date in `releasenotes/develop.md` and spec version is referenced in release notes
 - [ ] Use [Create Release Branch Workflow](https://github.com/keptn/keptn/actions/workflows/create_release_branch.yml) Workflow
 - [ ] Verify `release-$KEPTN_VERSION` and a PR have been created (automated using "Create Release Branch Workflow")
 - [ ] Ask stakeholders to review the release notes (*Note:* Do not use a GitHub DRAFT Release, it does not allow editing from multiple parties at the same time and we will lose changes**)
@@ -198,17 +195,17 @@ Notify certain users and stakeholders about the release, such that they can test
 
 - [ ] keptn.sh/docs/integrations/ is up-to-date
 - [ ] keptn CLI command docs generated and updated on keptn.sh/docs/x.x.x/reference/cli/commands/ (**TODO: Update link to docs**)
-      A PR with the updated CLI command docs was created after the tag for keptn/keptn was pushed. You will find the PR in the keptn/keptn.github.io repo.
+  A PR with the updated CLI command docs was created after the tag for keptn/keptn was pushed. You will find the PR in the keptn/keptn.github.io repo.
 - [ ] keptn.sh/docs/ is up-to-date
 - [ ] tutorials.keptn.sh: update of tutorials in this branch/PR: xyz (**TODO: Add link to PR/branch**)
-  * Copy all 00.md files in site/tutorials and rename
-  * Change tags and id in the .md files accordingly
-  * Change versions 00 and 0.0 in the .md files
-  * Copy all 00 folders in site/tutorials and rename  
-  * Copy site/app/views/keptn00x folder
-  * Edit site/app/views/keptn00x/view.json
-  * Copy site/tutorials/assets/…/0.0 where needed
-  * Run builder.sh
+    * Copy all 00.md files in site/tutorials and rename
+    * Change tags and id in the .md files accordingly
+    * Change versions 00 and 0.0 in the .md files
+    * Copy all 00 folders in site/tutorials and rename
+    * Copy site/app/views/keptn00x folder
+    * Edit site/app/views/keptn00x/view.json
+    * Copy site/tutorials/assets/…/0.0 where needed
+    * Run builder.sh
 
 
 ---
@@ -230,64 +227,59 @@ Tests:
 However, for GA releases the tests in this checklist need to be executed manually. Focus on usability and how it feels for the end-user!
 
 - [ ] GCP - GKE - **Keptn core team**
-  - [ ] installation: `keptn install`
-    - [ ] Quality Gates UC completed according to tutorials.keptn.sh with Dynatrace
-    - [ ] Quality Gates UC completed according to tutorials.keptn.sh with Prometheus
-  - [ ] Installation: `keptn install --use-case=continuous-delivery`
-    - [ ] Tutorials completed with [Dynatrace](https://tutorials.keptn.sh/tutorials/keptn-full-tour-dynatrace-08/index.html#0)
+    - [ ] installation: `keptn install`
+        - [ ] Quality Gates UC completed according to tutorials.keptn.sh with Dynatrace
+        - [ ] Quality Gates UC completed according to tutorials.keptn.sh with Prometheus
+    - [ ] Installation: `keptn install --use-case=continuous-delivery`
+        - [ ] Tutorials completed with [Dynatrace](https://tutorials.keptn.sh/tutorials/keptn-full-tour-dynatrace-08/index.html#0)
+            - [ ] Onboarding a Service
+            - [ ] Deployments with Quality Gates
+            - [ ] Up-scale with Dynatrace
+            - [ ] Self-healing with Feature Flags
+            - [ ] Are there changes required on the Tutorial? > Please file a PR
+        - [ ] Tutorials completed with [Prometheus](https://tutorials.keptn.sh/tutorials/keptn-full-tour-prometheus-08/index.html#0)
+            - [ ] Onboarding a Service
+            - [ ] Deployments with Quality Gates
+            - [ ] Up-scale with Prometheus
+            - [ ] Are there changes required on the Tutorial? > Please file a PR
+    - [ ] Uninstall Keptn from cluster: `keptn uninstall`
+    - [ ] Update https://keptn.sh/docs/x.x.x/operate/install/ based on used K8s version
+- [ ] Azure - AKS
+    - [ ] Installation: `keptn install --use-case=continuous-delivery`
+    - [ ] Ensure `keptn version` prints the correct version
+    - [ ] `keptn create project xyz`
+    - [ ] Ensure Keptn Bridge can be accessed and works
+    - [ ] Uninstall Keptn from cluster: `keptn uninstall`
+    - [ ] Update https://keptn.sh/docs/x.x.x/operate/install/ based on used K8s version
+- [ ] AWS - EKS
+    - [ ] All tutorials completed with Dynatrace
         - [ ] Onboarding a Service
         - [ ] Deployments with Quality Gates
         - [ ] Up-scale with Dynatrace
         - [ ] Self-healing with Feature Flags
-        - [ ] Are there changes required on the Tutorial? > Please file a PR
-    - [ ] Tutorials completed with [Prometheus](https://tutorials.keptn.sh/tutorials/keptn-full-tour-prometheus-08/index.html#0)
+    - [ ] Update https://keptn.sh/docs/x.x.x/operate/install/ based on used K8s version
+- [ ] OpenShift 3.11 - MiniShift
+    - [ ] Update https://keptn.sh/docs/x.x.x/operate/install/ based on used OpenShift version
+- [ ] OpenShift 4.x
+    - [ ] All tutorials completed with Dynatrace
         - [ ] Onboarding a Service
         - [ ] Deployments with Quality Gates
-        - [ ] Up-scale with Prometheus
-        - [ ] Are there changes required on the Tutorial? > Please file a PR
-  - [ ] Uninstall Keptn from cluster: `keptn uninstall`
-  - [ ] Update https://keptn.sh/docs/x.x.x/operate/install/ based on used K8s version
-- [ ] Azure - AKS
-  - [ ] Installation: `keptn install --use-case=continuous-delivery`
-  - [ ] Ensure `keptn version` prints the correct version
-  - [ ] `keptn create project xyz`
-  - [ ] Ensure Keptn Bridge can be accessed and works
-  - [ ] Uninstall Keptn from cluster: `keptn uninstall`
-  - [ ] Update https://keptn.sh/docs/x.x.x/operate/install/ based on used K8s version
-- [ ] AWS - EKS
-  - [ ] All tutorials completed with Dynatrace
-      - [ ] Onboarding a Service
-      - [ ] Deployments with Quality Gates
-      - [ ] Up-scale with Dynatrace
-      - [ ] Self-healing with Feature Flags
-  - [ ] Update https://keptn.sh/docs/x.x.x/operate/install/ based on used K8s version
-- [ ] OpenShift 3.11 - MiniShift
-  - [ ] Update https://keptn.sh/docs/x.x.x/operate/install/ based on used OpenShift version
-- [ ] OpenShift 4.x
-  - [ ] All tutorials completed with Dynatrace
-      - [ ] Onboarding a Service
-      - [ ] Deployments with Quality Gates
-      - [ ] Self-healing with Feature Flags
-  - [ ] Update https://keptn.sh/docs/x.x.x/operate/install/ based on used OpenShift version
-  - [ ] Update support matrix on keptn.sh/docs and release notes (key announcement + special thanks to Marc)
+        - [ ] Self-healing with Feature Flags
+    - [ ] Update https://keptn.sh/docs/x.x.x/operate/install/ based on used OpenShift version
+    - [ ] Update support matrix on keptn.sh/docs and release notes (key announcement + special thanks to Marc)
 - [ ] Kubernetes (e.g., K3s, Rancher)
-  - [ ] Installation: `keptn install --use-case=continuous-delivery`
-  - [ ] Ensure `keptn version` prints the correct version
-  - [ ] `keptn create project xyz`
-  - [ ] Ensure Keptn Bridge can be accessed and works
-  - [ ] Uninstall Keptn from cluster: `keptn uninstall`
-  - [ ] Update https://keptn.sh/docs/x.x.x/operate/install/ based on used K8s version
+    - [ ] Installation: `keptn install --use-case=continuous-delivery`
+    - [ ] Ensure `keptn version` prints the correct version
+    - [ ] `keptn create project xyz`
+    - [ ] Ensure Keptn Bridge can be accessed and works
+    - [ ] Uninstall Keptn from cluster: `keptn uninstall`
+    - [ ] Update https://keptn.sh/docs/x.x.x/operate/install/ based on used K8s version
 
 ---
 ### Step 9 - Official release of keptn-contrib services
 
 **foreach:**
-- [ ] dynatrace-service > **dynatrace-service:x.x.x**
-- [ ] dynatrace-sli-service > **dynatrace-sli-service:x.x.x**
 - [ ] prometheus-service > **prometheus-service:x.x.x**
-- [ ] argo-service > **argo-service:x.x.x**
-- [ ] servicenow-service > **servicenow-service::x.x.x**
-- [ ] unleash-service > **unleash-service:x.x.x**
 
 follow https://github.com/keptn/keptn/wiki/Keptn-Contrib-Release-Checklist Step 3
 
