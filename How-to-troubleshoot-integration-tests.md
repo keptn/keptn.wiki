@@ -18,3 +18,4 @@ It is advised to
 
 Here is a 3 minute video that shows you those steps: https://youtu.be/gzTrP4grF8A
 
+The integration tests are monitored with Dynatrace to help debug errors. Please, reach out to a maintainer of the project to get access to it.
